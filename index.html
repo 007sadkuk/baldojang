@@ -139,13 +139,13 @@ input[type=file]{font:15px 'Pretendard',sans-serif;color:var(--sub)}
 .anv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;align-items:start}.anv canvas,.anv img{width:100%;max-width:360px;border-radius:8px;display:block}
 .sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.sw{display:grid;gap:8px}.sw i{display:block;aspect-ratio:1;border-radius:10px;border:1px solid rgba(128,128,128,.25)}.sw b{font-size:14px;font-weight:700}.sw small{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
-.dgrid{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center}.dgrid>label{font-weight:700;font-size:16px;padding-right:6px;white-space:nowrap}.dgrid>small{font-size:13px;color:var(--sub);font-weight:600}
+.dgrid{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.dgrid>label{font-weight:700;font-size:16px;padding-right:6px;white-space:nowrap}.dgrid>small{font-size:13px;color:var(--sub);font-weight:600}
 .tw{display:flex;gap:6px;align-items:center}
 .tw select,.tw input{height:56px;font:600 18px 'Pretendard',sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#cfcac2,#3a3a3a);border-radius:12px;padding:0 10px}
 .tw select{width:84px}.tw input{width:58px;text-align:center;padding:0}
 .tw select:focus,.tw input:focus{outline:2px solid var(--red);outline-offset:1px}
 .tw i{font-style:normal;color:var(--sub);font-size:14px}
-@media(max-width:620px){.dgrid{grid-template-columns:auto 1fr}.dgrid>.tw{grid-column:2}.dgrid>small:nth-of-type(2){display:none}}
+.tmlink{display:block;text-align:left;background:none;border:0;padding:10px 0 2px;margin-top:4px;color:var(--sub);font:600 14px 'Pretendard',sans-serif;text-decoration:underline;cursor:pointer}.tmrow{margin-top:8px}.tmrow>label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}.tmrow[hidden]{display:none}
 .dtrow{display:grid;grid-template-columns:1fr minmax(120px,170px);gap:10px;align-items:end}
 .dtw{position:relative;display:block}.dtw input.dt{padding-right:52px}
 .cal{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}.cal:hover{background:var(--soft)}
@@ -268,11 +268,13 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <label class="pill"><input type="radio" name="kind" value="cat"><span>고양이</span></label></div></div>
 <div class="f"><span class="lab">날짜</span>
 <div class="dgrid">
-<span></span><small>날짜</small><small>시간 <span style="font-weight:400;color:var(--sub)">(선택)</span></small>
-<label for="adopt">우리 가족이 된 날</label><input type="text" id="adopt" class="dt" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="2023.05.03"><input type="hidden" id="btime" class="tm" aria-label="데려온 시간">
-<label for="birth">태어난 날</label><input type="text" id="birth" class="dt" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="2021.03.12"><input type="hidden" id="btime2" class="tm" aria-label="태어난 시간">
+<label for="adopt">우리 가족이 된 날</label><input type="text" id="adopt" class="dt" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="2023.05.03">
+<label for="birth">태어난 날</label><input type="text" id="birth" class="dt" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="2021.03.12">
 </div>
-<span class="hint">우리 가족이 된 날이나 태어난 날 중 하나는 꼭 적어 주세요. 둘 다 적으면 더 정확해요.<br>시간까지 알면 더 자세히 풀어 드려요. 숫자만 적어도 돼요. (예: 20230503)</span></div>
+<div style="display:none"><input type="hidden" id="btime" class="tm" aria-label="데려온 시간"></div>
+<button type="button" id="tmtoggle" class="tmlink">태어난 시간도 알아요</button>
+<div id="tmrow" class="tmrow" hidden><label for="btime2">태어난 시간 <span style="font-weight:400;color:var(--sub)">(선택)</span></label><input type="hidden" id="btime2" class="tm" aria-label="태어난 시간"></div>
+<span class="hint">우리 가족이 된 날이나 태어난 날 중 하나는 꼭 적어 주세요. 둘 다 적으면 더 정확해요.<br>숫자만 적어도 돼요. (예: 20230503)</span></div>
 <div class="f"><label for="photo">아이 사진 <span style="font-weight:400;color:var(--sub)">(선택)</span></label><input type="file" id="photo" accept="image/*"><span class="hint">사진은 이 화면 안에서만 쓰이고 어디에도 올라가지 않아요.</span></div>
 <div class="f"><label for="owner">보호자 생년월일 <span style="font-weight:400;color:var(--sub)">(선택 · 넣으면 궁합이 나와요)</span></label><input type="text" id="owner" class="dt" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="1990.03.15"><span class="hint">궁합을 보려면 넣어 주세요. 음력 생일이라면 양력으로 바꿔 넣어 주세요.</span></div>
 <p class="err" id="err" role="alert"></p>
@@ -624,7 +626,7 @@ function render(name, kind, a, b, o, tm, tb) {
   $('#rline').textContent = ty.line;
   $('#rchips').innerHTML = ty.keys.map(k => `<span>${esc(k)}</span>`).join('');
   $('#rpil').innerHTML = pet.pillars.map((p,i) => `<div class="${i===2?'on':''}"><small>${['연','월','일','시'][i]}</small><span class="han">${SAJU.han(p)}</span></div>`).join('');
-  $('#rnote').textContent = (tm ? `${mode === 'birth' ? '태어난' : '데려온'} 시간까지 네 기둥으로 풀었어요.` + (tm[0] * 60 + tm[1] >= 1410 ? ' 밤 11시 반~자정은 학파에 따라 다음 날로 보기도 해요.' : '') : '시간을 몰라 세 기둥으로 풀었어요. 시간을 알면 네 기둥으로 더 자세히 볼 수 있어요.') + (pet.boundary ? ' 이 날은 절기가 바뀌는 날이라 월주가 하루 중 시각에 따라 달라질 수 있어요.' : '');
+  $('#rnote').textContent = (tm ? `${mode === 'birth' ? '태어난' : '데려온'} 시간까지 네 기둥으로 풀었어요.` + (tm[0] * 60 + tm[1] >= 1410 ? ' 밤 11시 반~자정은 학파에 따라 다음 날로 보기도 해요.' : '') : '연·월·일 세 기둥으로 풀었어요.') + (pet.boundary ? ' 이 날은 절기가 바뀌는 날이라 월주가 하루 중 시각에 따라 달라질 수 있어요.' : '');
   $('#rabout').innerHTML = ty.about.map(t => `<p>${esc(t)}</p>`).join('');
   $('#rlists').innerHTML = [['이런 걸 좋아해요',ty.likes,el.bar],['이럴 땐 예민해요',ty.careful,'#8a8a8a'],['보호자 사용설명서',ty.tips,'#C42A1E']].map(([h,arr,c]) => `<div class="box" style="--dot:${c}"><h4>${h}</h4><ul>${li(arr)}</ul></div>`).join('');
   $('#rbars').innerHTML = pet.counts.map((n,i) => `<div class="bar"><span>${EL[i].han} ${EL[i].ko}</span><i><b style="width:${Math.min(100, Math.round(n/3*100))}%;background:${EL[i].bar}"></b></i><em>${n}</em></div>`).join('');
@@ -883,7 +885,6 @@ $('#save2').addEventListener('click', () => saveCanvas($('#cv2'), $('#savemsg2')
 
 
 
-try { const s = JSON.parse(localStorage.getItem('baldojang-form') || '{}'); $('#btime').setTime(s.time); $('#btime2').setTime(s.time2); } catch (e) {}
 
 
 // ---- 시간 입력: 오전/오후 + 시 + 분 (숨은 칸에 HH:MM 저장)
@@ -912,6 +913,8 @@ function attachTime(h) {
   h.badTime = () => (ap.value || hh.value.trim() || mm.value.trim()) && !h.value;
 }
 document.querySelectorAll('input.tm').forEach(attachTime);
+$('#tmtoggle').addEventListener('click', () => { $('#tmrow').hidden = false; $('#tmtoggle').hidden = true; });
+try { const s = JSON.parse(localStorage.getItem('baldojang-form') || '{}'); $('#btime').setTime(''); $('#btime2').setTime(s.time2); if (s.time2) { $('#tmrow').hidden = false; $('#tmtoggle').hidden = true; } } catch (e) {}
 // ---- 구글 시트 기록 (방문 / 사주)
 const LOG_URL = 'https://script.google.com/macros/s/AKfycbziaB8gRR0k3Y6QbMhoei-HDmzLOQntaPPP44TpTvAiVJXkYUHLLDuL_ea_jmF10ISS/exec';
 const LOG_ON = !/claude|localhost|127\.0\.0\.1|^$/.test(location.hostname);
@@ -948,7 +951,7 @@ window.addEventListener('scroll', topCheck, { passive: true });
 window.addEventListener('hashchange', route);
 function goHome(e) {
   if (e) e.preventDefault();
-  $('#f').reset(); document.querySelectorAll('#f .dt').forEach(x => x.value = ''); $('#btime').setTime(''); $('#btime2').setTime('');
+  $('#f').reset(); document.querySelectorAll('#f .dt').forEach(x => x.value = ''); $('#btime').setTime(''); $('#btime2').setTime(''); $('#tmrow').hidden = true; $('#tmtoggle').hidden = false;
   if (typeof photoURL !== 'undefined' && photoURL) { try { URL.revokeObjectURL(photoURL); } catch (er) {} photoURL = null; }
   $('#result').hidden = true; $('#err').textContent = ''; $('#shp').hidden = true; $('#savemsg').textContent = '';
   VS = null; $('#vsban').hidden = true; last = null; resultShown = false;
