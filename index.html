@@ -671,6 +671,7 @@ function render(name, kind, a, b, o, tm, tb) {
   $('#adnote').textContent = afHas ? '이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.' : '아래 쿠팡 링크는 상품 검색으로 연결되는 일반 링크예요.';
   const adCard = `<a class="good adcard" data-w="추천 아이템" href="${AD_URL}" target="_blank" rel="noopener"><b>킁킁세제</b><span>${sp}와 함께 사는 집을 산뜻하게</span><u>상품 보러 가기 →</u></a>`;
   $('#goods').innerHTML = GOODS[ei].map(g => { const q = sp + ' ' + g[0], href = AF_LINKS[q] || `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`; return `<a class="good" href="${href}" target="_blank" rel="${AF_LINKS[q] ? 'noopener sponsored' : 'noopener'}"><b>${g[0]}</b><span>${g[1]}</span><u>상품 보러 가기 →</u></a>`; }).join('') + adCard;
+  document.querySelectorAll('#goods a.good:not(.adcard)').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '상품 링크 클릭 · ' + a.querySelector('b').textContent + (a.rel.includes('sponsored') ? ' (제휴)' : ' (검색)'), ref: '사이트 안 이동', device: DEVICE })));
   document.querySelectorAll('.adcard').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '킁킁세제 카드 클릭 · ' + a.dataset.w, ref: '사이트 안 이동', device: DEVICE })));
   $('#savemsg').textContent = '';
   last.pet = pet; last.own = own;
