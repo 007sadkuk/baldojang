@@ -200,11 +200,11 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 </style>
 </head>
 <body>
-<header class="topbar" id="topbar" hidden><div class="wrap"><a class="logo" href="#"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></a><nav class="links" aria-label="메뉴"><a href="#waiting" data-nav="waiting">가족을 기다리는 아이들</a><a href="#lost" data-nav="lost">집을 찾는 아이들</a><a href="#types">열 가지 성향</a><a href="#saju">사주 보기</a></nav></div></header>
+<header class="topbar" id="topbar" hidden><div class="wrap"><a class="logo" href="#"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></a><nav class="links" aria-label="메뉴"><a href="#waiting" data-nav="waiting">가족을 기다리는 아이들</a><a href="#lost" data-nav="lost">집을 찾는 아이들</a><a href="#events" data-nav="events">반려 행사</a><a href="#types">열 가지 성향</a><a href="#saju">사주 보기</a></nav></div></header>
 <section class="hero">
 <img src="dog.jpg" alt="녹색 배경지 앞에 앉아 있는 강아지">
 <div class="wrap">
-<nav><a href="#" style="text-decoration:none;color:inherit"><span class="logo"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></span></a><div class="links"><a href="#types">열 가지 성향</a><a href="#waiting">가족을 기다리는 아이들</a><a href="#lost">집을 찾는 아이들</a><a href="#saju">궁합 보기</a></div></nav>
+<nav><a href="#" style="text-decoration:none;color:inherit"><span class="logo"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></span></a><div class="links"><a href="#types">열 가지 성향</a><a href="#waiting">가족을 기다리는 아이들</a><a href="#lost">집을 찾는 아이들</a><a href="#events">반려 행사</a><a href="#saju">궁합 보기</a></div></nav>
 <div class="copy">
 <h1>생일 몰라도<br>괜찮아요.</h1>
 <p>우리 가족이 된 날이 이 아이의 사주가 됩니다.<br>입양일 하나로 성향부터 나와의 궁합까지.</p>
@@ -256,6 +256,12 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <select id="lregion" aria-label="지역"><option value="">전국</option></select></div>
 <div class="agrid" id="lgrid"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px"><button class="btn btn-o btn-s" type="button" id="lmore">더 보기</button><a class="btn btn-o btn-s" href="https://www.animal.go.kr" target="_blank" rel="noopener">국가동물보호정보시스템 열기 →</a><p class="note" id="linfo" style="color:var(--sub)"></p></div>
+</div></section>
+
+<section class="adopt" id="events" hidden><div class="wrap">
+<div class="head"><h2>반려 행사<br>달력.</h2><p style="color:var(--sub);max-width:440px">다가오는 반려동물 박람회와 행사를 모았어요. 일정과 입장 조건은 바뀔 수 있으니 가기 전에 공식 안내를 꼭 확인해 주세요.</p></div>
+<div class="agrid" id="egrid"></div>
+<p class="note" id="einfo" style="color:var(--sub);margin-top:24px"></p>
 </div></section>
 
 <section class="formband" id="saju"><div class="wrap">
@@ -932,15 +938,35 @@ function logView(page) {
   if (firstView) { try { ref = document.referrer ? new URL(document.referrer).hostname : '직접 접속'; } catch (e) { ref = '알 수 없음'; } firstView = false; }
   logEvent({ t: 'view', page, ref, device: DEVICE });
 }
-// ---- 화면 전환: 홈 / 가족을 기다리는 아이들 / 집을 찾는 아이들
+// ---- 반려 행사 달력 (확인일 2026-12-01 · 공식 출처 위주 · 일정은 바뀔 수 있음)
+const EVENTS_CHECKED = '2026.12.01';
+const EVENTS = [
+  { s: '2026-12-04', e: '2026-12-06', n: '궁디팡팡 캣페스타', t: ['고양이', '박람회'], w: '서울 강남 SETEC (학여울역)', x: '', u: 'https://www.setec.or.kr/front/schedule/list.do', src: 'SETEC 전시일정' },
+  { s: '2026-12-11', e: '2026-12-13', n: '크리스마스 서울펫쇼', t: ['박람회'], w: '서울 강남 SETEC (학여울역)', x: '10:00~18:00 (입장마감 17:30) · 입장료 7,000원, 12/10까지 사전등록하면 무료, 12/11부터 사전등록 5,000원', u: 'https://www.pet-show.co.kr/page/page168', src: '서울펫쇼 공식' },
+  { s: '2026-12-11', e: '2026-12-13', n: '케이펫페어 부산', t: ['박람회'], w: '부산 벡스코 제2전시장', x: '', u: 'https://k-pet.co.kr/information/exhibition-scheduled-all/', src: '케이펫페어 공식' },
+  { s: '2026-12-31', e: '2026-12-31', n: '강형욱 무료특강 (2026 투개더 팻밀리 시즌3)', t: ['무료 특강'], w: '서울 동대문 라마다 바이윈덤 B1', x: '10:30~13:30 · 무료 · 신청은 12/30 23:30까지 · 신청 페이지에 주최 정보가 없어 공식 확인이 필요해요', u: 'https://event-us.kr/ssenumma/event/139781', b: '신청 페이지 보기', src: '이벤터스 신청 페이지' }
+];
+function renderEvents() {
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+  const days = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+  const fmt = d => { const [y, m, dd] = d.split('-'); const w = '일월화수목금토'[new Date(Date.UTC(+y, +m - 1, +dd)).getUTCDay()]; return `${+m}월 ${+dd}일(${w})`; };
+  const list = EVENTS.filter(v => v.e >= today).sort((a, b) => a.s.localeCompare(b.s));
+  $('#egrid').innerHTML = list.map(v => {
+    const d = days(today, v.s), badge = v.s <= today ? '진행 중' : d === 0 ? '오늘' : `D-${d}`;
+    const date = v.s === v.e ? fmt(v.s) : `${fmt(v.s)} ~ ${fmt(v.e)}`;
+    return `<div class="acard"><div class="in"><span>${v.t.map(t => `<span class="tag">${esc(t)}</span>`).join('')}<span class="tag" style="background:var(--red);color:#fff">${badge}</span></span><b>${esc(v.n)}</b><span>${date}<br>${esc(v.w)}</span>${v.x ? `<span>${esc(v.x)}</span>` : ''}<div class="acts2"><a class="p" href="${v.u}" target="_blank" rel="noopener">${v.b || '공식 안내 보기'}</a></div><span style="font-size:12px">출처: ${esc(v.src)}</span></div></div>`;
+  }).join('') || '<p style="color:var(--sub)">곧 새 일정이 올라와요.</p>';
+  $('#einfo').textContent = `${EVENTS_CHECKED} 기준으로 확인한 일정이에요. 2027년 일정은 주최 측이 공개하면 추가할게요.`;
+}
+// ---- 화면 전환: 홈 / 가족을 기다리는 아이들 / 집을 찾는 아이들 / 반려 행사
 var resultShown = false;
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), sub = h === 'waiting' || h === 'lost';
-  document.querySelectorAll('body > section:not(#waiting):not(#lost)').forEach(e => { e.hidden = sub || e.dataset.off === '1'; });
+  const h = decodeURIComponent(location.hash.slice(1)), sub = h === 'waiting' || h === 'lost' || h === 'events';
+  document.querySelectorAll('body > section:not(#waiting):not(#lost):not(#events)').forEach(e => { e.hidden = sub || e.dataset.off === '1'; });
   $('#result').hidden = sub || !resultShown;
-  $('#waiting').hidden = h !== 'waiting'; $('#lost').hidden = h !== 'lost'; document.body.classList.toggle('sub', sub); topCheck();
+  $('#waiting').hidden = h !== 'waiting'; $('#lost').hidden = h !== 'lost'; $('#events').hidden = h !== 'events'; if (h === 'events') renderEvents(); document.body.classList.toggle('sub', sub); topCheck();
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
-  logView(sub ? (h === 'waiting' ? '가족을 기다리는 아이들' : '집을 찾는 아이들') : '홈');
+  logView(sub ? (h === 'waiting' ? '가족을 기다리는 아이들' : h === 'events' ? '반려 행사' : '집을 찾는 아이들') : '홈');
   if (sub) window.scrollTo(0, 0);
   else if (h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
   else window.scrollTo(0, 0);
