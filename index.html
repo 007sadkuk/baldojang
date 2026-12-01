@@ -1067,7 +1067,9 @@ function walkFor(pet, name) {
 }
 const starStr = s => '★'.repeat(s) + '☆'.repeat(5 - s);
 // ---- 상품 링크 설정: 쿠팡 파트너스 '간편 링크'로 만든 주소를 "검색어": "주소" 형태로 채우면 제휴 링크로 바뀌어요
-const AF_LINKS = {};
+const AF_LINKS = {
+  '강아지 노즈워크 장난감': 'https://link.coupang.com/a/i8M8C7ayES',
+};
 const AD_URL = 'https://smartstore.naver.com/siume/products/13628467515';
 function renderExtra(nm, pet, kind, el) {
   const w = walkFor(pet, nm);
