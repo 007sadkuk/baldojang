@@ -807,8 +807,8 @@ function renderColor(name, pet, kind) {
 </div>
 <p><b>행운의 산책</b><br>${esc(name)}의 기운을 채우는 방향은 <b>${S.dir}</b>, 시간대는 <b>${S.time}</b>이에요. 가끔 이 방향, 이 시간에 산책해 보세요.</p>
 <p class="note" style="color:var(--sub)">오행에 따른 색(목 청·화 적·토 황·금 백·수 흑)과 방위를 바탕으로 한 재미용 추천이에요. 시간대는 해당 기운의 지지 시각 기준이에요.</p><p class="note" style="color:var(--sub)">${afNote()}</p>`;
-  $('#shopcolor').innerHTML = `<h4 style="margin:18px 0 8px">${esc(name)}의 컬러 소품</h4><div class="cchips"><span>북돋는 ${P.word}</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(P.word, i)).join('')}</div><div class="cchips"><span>채우는 ${S.word}</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(S.word, i)).join('')}</div><p class="note" style="color:var(--sub);margin:8px 0 0">${afNote()}</p>`;
-  document.querySelectorAll('#pcbody a.clink, #shopcolor a.clink').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '색깔 소품 클릭 · ' + a.dataset.item, ref: '사이트 안 이동', device: DEVICE })));
+  $('#shopcolor').innerHTML = ''; // 퍼스널 컬러 칸에 이미 있어서 중복 제거
+  document.querySelectorAll('#pcbody a.clink').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '색깔 소품 클릭 · ' + a.dataset.item, ref: '사이트 안 이동', device: DEVICE })));
 }
 const mkChip = (sp, w, item) => { const q = sp + ' ' + item + ' ' + w, af = AF_LINKS[q], href = af && af.length ? af[0][1] : `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`; return `<a class="cchip clink" data-item="${esc(q)}" href="${href}" target="_blank" rel="${af && af.length ? 'noopener sponsored' : 'noopener'}">${esc(w)} ${esc(item)} →</a>`; };
 function renderMore(name, a, pet, mode, kind) {
