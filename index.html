@@ -138,6 +138,20 @@ input[type=file]{font:15px 'Pretendard',sans-serif;color:var(--sub)}
 .stat small{color:var(--sub);font-size:14px}.stat b{font-size:26px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .anv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;align-items:start}.anv canvas,.anv img{width:100%;max-width:360px;border-radius:8px;display:block}
 .cchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 22px}.cchips span{font-size:13px;font-weight:800;color:var(--sub);margin-right:4px}.cchip{display:inline-block;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-radius:999px;font-size:14px;font-weight:700;color:inherit;text-decoration:none;line-height:1.2}.cchip:hover{border-color:currentColor}
+#result .grph{display:none}
+#result .sec.col>:not(h3){display:none}
+#result .sec>h3{cursor:pointer;position:relative;padding-right:36px}
+#result .sec>h3::after{content:'＋';position:absolute;right:0;top:0;font-size:26px;font-weight:400;line-height:1}
+#result .sec:not(.col)>h3::after{content:'－'}
+#result .sec.keep>h3{cursor:default;padding-right:0}#result .sec.keep>h3::after{display:none}
+#result .shop{padding:28px 0 8px}
+.goods .good[hidden]{display:none}
+#result .goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#result .goods .good{padding:16px}
+#result .goods .good b{font-size:17px;line-height:1.3}
+#result .goods .good span{font-size:13px;line-height:1.45}
+#result .goods h4{grid-column:1/-1}
+@media(min-width:760px){#result .goods{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.sw{display:grid;gap:8px}.sw i{display:block;aspect-ratio:1;border-radius:10px;border:1px solid rgba(128,128,128,.25)}.sw b{font-size:14px;font-weight:700}.sw small{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .dgrid{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.dgrid>label{font-weight:700;font-size:16px;padding-right:6px;white-space:nowrap}.dgrid>small{font-size:13px;color:var(--sub);font-weight:600}
@@ -209,7 +223,7 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <div class="copy">
 <h1>생일 몰라도<br>괜찮아요.</h1>
 <p>우리 가족이 된 날이 이 아이의 사주가 됩니다.<br>입양일 하나로 성향부터 나와의 궁합까지.</p>
-<a class="btn btn-w" href="#saju" style="align-self:flex-start">우리 아이 사주 보기 →</a>
+<div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap;align-self:flex-start"><a class="btn btn-w" href="#saju">우리 아이 사주 보기 →</a><a class="btn btn-w" href="#newyear">2027 신년운세 보기 →</a></div>
 </div>
 </div>
 </section>
@@ -302,6 +316,12 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <div class="pil" id="rpil"></div>
 <p class="note" id="rnote"></p>
 </div></section>
+<section class="more" id="nyslot"><div class="wrap"></div></section>
+<section class="shop"><div class="wrap">
+<div class="sec keep"><h3 id="shoptitle"></h3><div>
+<p class="ad" id="adnote"></p>
+<div class="goods" id="goods"></div><div id="shopcolor"></div></div></div>
+</div></section>
 
 <section class="vsres" id="vsres" hidden><div class="wrap"><div class="sec"><h3>친구 아이와<br>궁합</h3><div class="body" id="vsbody"></div></div></div></section>
 <div class="grph"><div class="wrap"><span>01</span><h2>우리 아이 성향</h2><p>어떤 아이인지 · 다섯 기운 · 계절</p></div></div>
@@ -375,11 +395,6 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 </div>
 </div></section>
 
-<section class="shop"><div class="wrap">
-<div class="sec"><h3 id="shoptitle"></h3><div>
-<p class="ad" id="adnote"></p>
-<div class="goods" id="goods"></div></div></div>
-</div></section>
 
 </div>
 
@@ -627,6 +642,24 @@ $('#f').addEventListener('submit', e => {
   render(name, kind, a, b, o, tm, tb);
 });
 
+// ---- 결과 화면: 접기/펼치기, 신년운세 모드 배치
+let NY_HOME = null;
+function setupResult(kind) {
+  const ny = location.hash === '#newyear', nys = $('#nysec');
+  if (!NY_HOME) NY_HOME = $('#ybody').closest('.sec');
+  $('#nyslot').hidden = !ny;
+  if (ny) $('#nyslot .wrap').appendChild(nys); else NY_HOME.after(nys);
+  document.querySelectorAll('#result .sec:not(.keep)').forEach(x => x.classList.add('col'));
+  const open = ny ? ['#nysec'] : ['#rabout', '#nysec'];
+  open.forEach(q => { const e = $(q); const sec = e && (e.classList.contains('sec') ? e : e.closest('.sec')); if (sec) sec.classList.remove('col'); });
+  if (!ny) $('#nysec').classList.add('col');
+  // 상품 더 보기
+  let prev = '', extra = 0;
+  document.querySelectorAll('#goods a.good:not(.adcard)').forEach(a => { const b = a.dataset.item.split(/ #| · /)[0]; if (b === prev) { a.hidden = true; extra++; } prev = b; });
+  const old = $('#moregoods'); if (old) old.remove();
+  if (extra) { const bt = document.createElement('button'); bt.type = 'button'; bt.id = 'moregoods'; bt.className = 'btn btn-o btn-s'; bt.style.gridColumn = '1/-1'; bt.textContent = `다른 상품 더 보기 (${extra})`; bt.addEventListener('click', () => { document.querySelectorAll('#goods a.good[hidden]').forEach(a => a.hidden = false); bt.remove(); }); $('#goods').appendChild(bt); }
+}
+$('#result').addEventListener('click', e => { const h = e.target.closest('.sec > h3'); if (!h || h.parentElement.classList.contains('keep')) return; h.parentElement.classList.toggle('col'); });
 function render(name, kind, a, b, o, tm, tb) {
   const m = a || b, mode = a ? 'family' : 'birth', sameDay = !!(a && b && num(a) === num(b));
   const pet = SAJU.chart(...m, ...(tm || [])), own = o ? SAJU.chart(...o) : null, cp = own ? SAJU.compat(pet, own, { o: '보호자', p: name }) : null;
@@ -695,10 +728,11 @@ function render(name, kind, a, b, o, tm, tb) {
   document.querySelectorAll('.adcard').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '킁킁세제 카드 클릭 · ' + a.dataset.w, ref: '사이트 안 이동', device: DEVICE })));
   $('#savemsg').textContent = '';
   last.pet = pet; last.own = own;
-  renderMore(nm, m, pet, mode);
+  renderMore(nm, m, pet, mode, kind);
   renderColor(nm, pet, kind);
   renderExtra(nm, pet, kind, el);
   drawCard(); drawCard2();
+  setupResult(kind);
   ((location.hash === '#newyear' && !$('#nysec').hidden) ? $('#nysec') : $('#result')).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 
@@ -774,9 +808,11 @@ function renderColor(name, pet, kind) {
 </div>
 <p><b>행운의 산책</b><br>${esc(name)}의 기운을 채우는 방향은 <b>${S.dir}</b>, 시간대는 <b>${S.time}</b>이에요. 가끔 이 방향, 이 시간에 산책해 보세요.</p>
 <p class="note" style="color:var(--sub)">오행에 따른 색(목 청·화 적·토 황·금 백·수 흑)과 방위를 바탕으로 한 재미용 추천이에요. 시간대는 해당 기운의 지지 시각 기준이에요.</p>${Object.keys(AF_LINKS).length ? '<p class="note" style="color:var(--sub)">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' : ''}`;
-  document.querySelectorAll('#pcbody a.clink').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '색깔 소품 클릭 · ' + a.dataset.item, ref: '사이트 안 이동', device: DEVICE })));
+  $('#shopcolor').innerHTML = `<h4 style="margin:18px 0 8px">${esc(name)}의 컬러 소품</h4><div class="cchips"><span>북돋는 ${P.word}</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(P.word, i)).join('')}</div><div class="cchips"><span>채우는 ${S.word}</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(S.word, i)).join('')}</div>`;
+  document.querySelectorAll('#pcbody a.clink, #shopcolor a.clink').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '색깔 소품 클릭 · ' + a.dataset.item, ref: '사이트 안 이동', device: DEVICE })));
 }
-function renderMore(name, a, pet, mode) {
+const mkChip = (sp, w, item) => { const q = sp + ' ' + item + ' ' + w, af = AF_LINKS[q], href = af && af.length ? af[0][1] : `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`; return `<a class="cchip clink" data-item="${esc(q)}" href="${href}" target="_blank" rel="${af && af.length ? 'noopener sponsored' : 'noopener'}">${esc(w)} ${esc(item)} →</a>`; };
+function renderMore(name, a, pet, mode, kind) {
   const B = mode === 'birth';
   const tp = todayP(), yc = SAJU.chart(...tp), yp = yc.pillars[0];
   const yy = SAJU.han(SAJU.chart(tp[0], 6, 1).pillars[0]) === SAJU.han(yp) ? tp[0] : tp[0] - 1;
@@ -799,7 +835,9 @@ function renderMore(name, a, pet, mode) {
 <h4 style="margin:22px 0 10px">${esc(name)}의 달별 흐름</h4>
 <div class="chips">${months.map(x => `<span>${x.lab} · ${x.key}</span>`).join('')}</div>
 <p style="margin-top:14px">${good.length ? `<b>기운이 좋은 달</b> ${good.join(', ')} · ` : ''}${care.length ? `<b>천천히 가면 좋은 달</b> ${care.join(', ')}` : '크게 눌리는 달은 없어요.'}</p>
-<p class="note" style="color:var(--sub)">${NY}년 ${SAJU.han(np)}의 ${EL[ne].ko}(${EL[ne].han}) 기운과 ${esc(name)}의 일간 ${SAJU.STEMS[pet.dayStem]}${EL[pe].ko}(${EL[pe].han})을 비교했어요. 새해는 입춘(2월 4일 무렵)부터 시작되고, 달별 흐름은 입춘부터 이어지는 절기 기준의 월 기둥으로 계산했어요. 재미로 봐 주세요.</p>`;
+<p class="note" style="color:var(--sub)">${NY}년 ${SAJU.han(np)}의 ${EL[ne].ko}(${EL[ne].han}) 기운과 ${esc(name)}의 일간 ${SAJU.STEMS[pet.dayStem]}${EL[pe].ko}(${EL[pe].han})을 비교했어요. 새해는 입춘(2월 4일 무렵)부터 시작되고, 달별 흐름은 입춘부터 이어지는 절기 기준의 월 기둥으로 계산했어요. 재미로 봐 주세요.</p>
+<div class="cchips"><span>${NY}년 행운 컬러 소품</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => mkChip(kind === 'cat' ? '고양이' : '강아지', PAL[ne].word, i)).join('')}</div>`;
+      document.querySelectorAll('#nybody a.clink').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '신년 소품 클릭 · ' + a.dataset.item, ref: '사이트 안 이동', device: DEVICE })));
     }
   }
   const A = dayNum(a), T = dayNum(tp), together = T - A + 1;
