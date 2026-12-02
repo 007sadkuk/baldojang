@@ -153,6 +153,7 @@ input[type=file]{font:15px 'Pretendard',sans-serif;color:var(--sub)}
 #result .goods h4{grid-column:1/-1}
 @media(min-width:760px){#result .goods{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .topad{margin:0;padding:12px 20px;font-size:14px;font-weight:600;line-height:1.5;border-bottom:2px solid var(--red);background:var(--bg)}
+#result .goods .ifrcard{padding:8px;display:flex;justify-content:center;align-items:center;background:#fff}.ifrcard iframe{border:0;max-width:100%}
 .sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.sw{display:grid;gap:8px}.sw i{display:block;aspect-ratio:1;border-radius:10px;border:1px solid rgba(128,128,128,.25)}.sw b{font-size:14px;font-weight:700}.sw small{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .dgrid{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.dgrid>label{font-weight:700;font-size:16px;padding-right:6px;white-space:nowrap}.dgrid>small{font-size:13px;color:var(--sub);font-weight:600}
@@ -718,11 +719,11 @@ function render(name, kind, a, b, o, tm, tb) {
   const afHas = Object.keys(AF_LINKS).length > 0;
   $('#adnote').textContent = afHas ? '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.' : '아래 쿠팡 링크는 상품 검색으로 연결되는 일반 링크예요.';
   const adCard = `<a class="good adcard" data-w="추천 아이템" href="${AD_URL}" target="_blank" rel="noopener"><b>킁킁세제</b><span>${sp}와 함께 사는 집을 산뜻하게</span><u>상품 보러 가기 →</u></a>`;
-  const goodCard = (title, desc, href, aff, item) => `<a class="good" data-item="${esc(item)}" href="${href}" target="_blank" rel="${aff ? 'noopener sponsored' : 'noopener'}"><b>${esc(title)}</b><span>${esc(desc)}</span><u>상품 보러 가기 →</u></a>`;
+  const goodCard = (title, desc, href, aff, item, ifr) => ifr ? `<div class="good ifrcard" data-item="${esc(item)}"><iframe src="${esc(ifr)}" width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="${esc(title)}"></iframe></div>` : `<a class="good" data-item="${esc(item)}" href="${href}" target="_blank" rel="${aff ? 'noopener sponsored' : 'noopener'}"><b>${esc(title)}</b><span>${esc(desc)}</span><u>상품 보러 가기 →</u></a>`;
   const cand = [0,1,2,3,4].filter(x => x !== ei), mn = Math.min(...cand.map(x => pet.counts[x])), sup = cand.find(x => pet.counts[x] === mn);
   const goodsOf = (list, descOf) => list.filter(g => !(kind === 'cat' && g[0] === '산책 리드줄')).map(g => {
     const q = sp + ' ' + g[0], af = AF_LINKS[q];
-    if (af && af.length) return af.map((p, n) => goodCard(p[0] || (af.length > 1 ? g[0] + ' 추천 ' + (n + 1) : g[0]), descOf(g), p[1], true, g[0] + (p[0] ? ' · ' + p[0] : ' #' + (n + 1)))).join('');
+    if (af && af.length) return af.map((p, n) => goodCard(p[0] || (af.length > 1 ? g[0] + ' 추천 ' + (n + 1) : g[0]), descOf(g), p[1], true, g[0] + (p[0] ? ' · ' + p[0] : ' #' + (n + 1)), p[2])).join('');
     return goodCard(g[0], descOf(g), `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`, false, g[0]);
   }).join('');
   const gh = t => `<h4 style="grid-column:1/-1;margin:8px 0 0">${t}</h4>`;
