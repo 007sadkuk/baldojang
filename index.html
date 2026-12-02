@@ -675,7 +675,7 @@ function render(name, kind, a, b, o, tm, tb) {
   const adCard = `<a class="good adcard" data-w="추천 아이템" href="${AD_URL}" target="_blank" rel="noopener"><b>킁킁세제</b><span>${sp}와 함께 사는 집을 산뜻하게</span><u>상품 보러 가기 →</u></a>`;
   const goodCard = (title, desc, href, aff, item) => `<a class="good" data-item="${esc(item)}" href="${href}" target="_blank" rel="${aff ? 'noopener sponsored' : 'noopener'}"><b>${esc(title)}</b><span>${esc(desc)}</span><u>상품 보러 가기 →</u></a>`;
   const cand = [0,1,2,3,4].filter(x => x !== ei), mn = Math.min(...cand.map(x => pet.counts[x])), sup = cand.find(x => pet.counts[x] === mn);
-  const goodsOf = (list, descOf) => list.map(g => {
+  const goodsOf = (list, descOf) => list.filter(g => !(kind === 'cat' && g[0] === '산책 리드줄')).map(g => {
     const q = sp + ' ' + g[0], af = AF_LINKS[q];
     if (af && af.length) return af.map((p, n) => goodCard(p[0] || (af.length > 1 ? g[0] + ' 추천 ' + (n + 1) : g[0]), descOf(g), p[1], true, g[0] + (p[0] ? ' · ' + p[0] : ' #' + (n + 1)))).join('');
     return goodCard(g[0], descOf(g), `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`, false, g[0]);
