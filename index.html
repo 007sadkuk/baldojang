@@ -314,7 +314,6 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <span class="eyebrow" id="rdate"></span>
 <h2 id="rtitle"></h2>
 <p class="line" id="rline"></p>
-<div class="racts"><button class="btn btn-r btn-s" type="button" id="shareTop">결과 공유하기</button><button class="btn btn-o btn-s" type="button" id="saveTop">카드 저장</button></div>
 <div class="chips" id="rchips"></div>
 <div class="pil" id="rpil"></div>
 <p class="note" id="rnote"></p>
@@ -1127,8 +1126,6 @@ function saveCanvas(cv, msg, label, imgId) {
 }
 
 $('#shareRes').addEventListener('click', () => openShare('res'));
-$('#shareTop').addEventListener('click', () => $('#shareRes').click());
-$('#saveTop').addEventListener('click', () => $('#save').click());
 
 // ---- 오늘의 산책운
 const WALK = {
@@ -1235,7 +1232,7 @@ function openShare(kind) {
     ? { kind, url: `${base}?vs=${encodeURIComponent([nm, last.kind || 'dog', pad(last.a).replace(/\./g, '')].join('~'))}`, text: `우리 ${nm}${jo(nm,'이랑','랑')} 너희 아이 궁합 볼래? 🐾 날짜만 넣으면 돼` }
     : { kind, url: base, text: last.cp ? `${nm}${jo(nm,'은','는')} ${last.ty.name}! 보호자와의 궁합 ${last.cp.score}점 🐾 우리 아이 사주도 봐요` : `${nm}${jo(nm,'은','는')} ${last.ty.name}! 🐾 우리 아이 사주도 봐요` };
   $('#shpT').textContent = kind === 'vs' ? '친구에게 궁합 보기 링크 보내기' : '어디에 공유할까요?';
-  $('#shp').hidden = false; $('#savemsg').textContent = '';
+  $('#shp').hidden = false; $('#savemsg').textContent = ''; $('#shp').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 const cardFile = () => new Promise(r => $('#cv').toBlob(b => r(b ? new File([b], `${(last && last.name) || '우리아이'}_발도장.png`, { type: 'image/png' }) : null), 'image/png'));
 async function nativeShare(withImg) {
