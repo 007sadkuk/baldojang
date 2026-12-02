@@ -530,11 +530,12 @@ const CT = {
  spark:{name:'밀당형',desc:'두 일간이 서로를 견제하는 상극(相剋) 관계예요. 기운이 달라 가끔 엇박자가 나지만, 그 차이 덕분에 서로를 단련시키고 지루할 틈이 없는 사이예요. 상극은 나쁜 게 아니라 자극이에요.',tips:['아이의 "싫어요" 신호를 빨리 읽어 주세요','훈련은 짧고 즐겁게, 게임처럼','엇박자가 날 땐 잠깐 거리를 두는 게 특효예요']}};
 const BREL = {10:'일지(생활의 자리)끼리 육합을 이뤄 생활 리듬이 잘 맞아요. 잠드는 시간, 산책 타이밍이 자연스럽게 맞춰져요.',7:'일지가 같은 삼합 묶음에 속해 같은 방향을 바라봐요. 함께하는 목표가 생기면 더 똘똘 뭉쳐요.','-5':'일지가 서로 마주 보는 충(沖) 관계예요. 생활 패턴이 엇갈리기 쉬워 가끔 티격태격하지만, 미리 알면 충분히 맞춰 갈 수 있어요.',0:'일지 사이에 특별한 합이나 충은 없어요. 무난하고 편안한 일상을 함께해요.'};
 const GOODS = [
- [['노즈워크 장난감','호기심을 키워주는 탐색 놀이'],['산책 리드줄','뻗어 나가는 기운엔 바깥 공기'],['원목 장난감','나무 기운과 결이 맞는 장난감']],
- [['공 장난감','넘치는 에너지를 쏟을 곳'],['터그 장난감','같이 놀아주는 시간이 최고의 선물'],['낚싯대 장난감','쫓고 뛰는 놀이로 열기 발산']],
- [['마약방석','묵직한 아이에게 어울리는 포근한 자리'],['쿠션 하우스','나만의 안정적인 공간'],['도넛 방석','느긋하게 몸을 말고 쉬는 곳']],
- [['그루밍 브러시','깔끔쟁이를 위한 털 정리'],['자동 급식기','규칙적인 하루를 좋아하는 아이에게'],['장난감 정리함','제자리에 있어야 마음이 편한 타입']],
- [['자동 급수기','물 기운 아이에게 늘 신선한 물'],['숨숨집','조용히 관찰할 수 있는 아지트'],['창문 해먹','바깥 구경이 취미인 관찰자']]];
+ [['노즈워크 장난감','호기심을 키워주는 탐색 놀이'],['산책 리드줄','뻗어 나가는 기운엔 바깥 공기'],['원목 장난감','나무 기운과 결이 맞는 장난감'],['간식','탐색 놀이 뒤에는 작은 보상'],['이동가방','새로운 곳이 궁금한 아이와 함께'],['하네스','시원하게 뻗어 나가는 산책용']],
+ [['공 장난감','넘치는 에너지를 쏟을 곳'],['터그 장난감','같이 놀아주는 시간이 최고의 선물'],['낚싯대 장난감','쫓고 뛰는 놀이로 열기 발산'],['쿨매트','열 많은 아이를 위한 시원한 자리'],['간식','신나게 논 날의 보상'],['장난감 세트','다양하게 즐기는 놀이 시간']],
+ [['마약방석','묵직한 아이에게 어울리는 포근한 자리'],['쿠션 하우스','나만의 안정적인 공간'],['도넛 방석','느긋하게 몸을 말고 쉬는 곳'],['담요','포근함을 좋아하는 아이에게'],['간식','먹는 즐거움이 큰 아이에게'],['식기','든든한 식사 자리']],
+ [['그루밍 브러시','깔끔쟁이를 위한 털 정리'],['자동 급식기','규칙적인 하루를 좋아하는 아이에게'],['장난감 정리함','제자리에 있어야 마음이 편한 타입'],['샴푸','깔끔한 목욕 시간'],['식기','정돈된 식사 자리'],['배변패드','깨끗한 환경을 좋아하는 아이에게']],
+ [['자동 급수기','물 기운 아이에게 늘 신선한 물'],['숨숨집','조용히 관찰할 수 있는 아지트'],['창문 해먹','바깥 구경이 취미인 관찰자'],['담요','조용히 몸을 말고 쉬는 자리'],['이동가방','안정적인 이동 공간'],['간식','차분한 아이의 소소한 즐거움']]];
+
 const YEAR = {
  same:{key:'친구운',desc:'올해의 기운이 아이와 같은 오행이에요. 비슷한 기운이 모이는 해라 새 친구(사람·동물)를 만날 일이 많아요.',lines:[['산책·놀이','동네 친구가 늘어나는 해. 새로운 산책 메이트를 만들어 보세요.'],['쉼·컨디션','에너지가 한쪽으로 쏠리기 쉬워요. 노는 날과 쉬는 날을 나눠 주세요.'],['관계','고집이 비슷한 친구와는 부딪힐 수도 있어요. 첫 만남은 천천히.']]},
  help:{key:'도움운',desc:'올해의 기운이 아이의 기운을 낳아 북돋아요. 컨디션과 기분이 좋은 편안한 한 해예요.',lines:[['산책·놀이','새로운 놀이를 가르치기 좋은 해. 배우는 속도가 빨라요.'],['쉼·컨디션','몸도 마음도 안정적인 흐름. 지금의 루틴을 잘 지켜 주세요.'],['관계','가족의 사랑을 듬뿍 받는 해. 애교가 늘어날지도 몰라요.']]},
@@ -744,17 +745,19 @@ function renderColor(name, pet, kind) {
   const lum = h => { const n = parseInt(h.slice(1),16); return (n>>16)*.299 + ((n>>8)&255)*.587 + (n&255)*.114; };
   const soft = p => p.sw.slice().sort((x,y) => lum(y[1]) - lum(x[1]))[me === 4 ? 2 : 0][0];
   const sws = p => `<div class="sws">${p.sw.map(s => `<div class="sw"><i style="background:${s[1]}"></i><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}</div>`;
+  const lnk = (w, item) => { const q = sp + ' ' + item + ' ' + w, af = AF_LINKS[q], href = af && af.length ? af[0][1] : shop(w, item); return `<a class="good clink" data-item="${esc(q)}" style="padding:0;background:none" href="${href}" target="_blank" rel="${af && af.length ? 'noopener sponsored' : 'noopener'}"><u>${esc(w)} ${esc(item)} 보기 →</u></a>`; };
   const shop = (w, item) => `https://www.coupang.com/np/search?q=${encodeURIComponent(sp + ' ' + item + ' ' + w)}`;
   $('#pcbody').innerHTML = `<p><b>${esc(name)}의 컬러는 ${P.name}.</b> 일간 ${SAJU.STEMS[pet.dayStem]}의 ${EL[me].ko}(${EL[me].han}) 기운을 담은, ${P.mood} 색이에요. 가장 잘 어울리는 메인 컬러예요.</p>${sws(P)}
 <p><b>채워주는 컬러는 ${S.name}.</b> ${esc(name)}에게 ${pet.counts[sup] === 0 ? '없는' : '적은'} ${EL[sup].ko}(${EL[sup].han}) 기운의 색이에요. 소품 하나로 포인트를 주면 기운의 균형을 맞춰 줘요.</p>${sws(S)}
 <div class="use">
-<div class="box"><h4>목줄·하네스</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p><a class="good" style="padding:0;background:none" href="${shop(P.word,'하네스')}" target="_blank" rel="noopener"><u>${P.word} 하네스 보기 →</u></a></div>
-<div class="box"><h4>옷·반다나</h4><p style="font-size:15px;line-height:1.6">채워주는 컬러 ${S.sw[1][0]}를 포인트로. 부족한 기운을 입혀 주세요.</p><a class="good" style="padding:0;background:none" href="${shop(S.word,'반다나')}" target="_blank" rel="noopener"><u>${S.word} 반다나 보기 →</u></a></div>
-<div class="box"><h4>방석·담요</h4><p style="font-size:15px;line-height:1.6">쉬는 자리는 ${soft(P)} 계열로 차분하고 편안하게.</p></div>
-<div class="box"><h4>프로필 사진 배경</h4><p style="font-size:15px;line-height:1.6">${P.sw[1][0]} 벽이나 천 앞에서 찍으면 화보 느낌이 나요.</p></div>
+<div class="box"><h4>목줄·하네스</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p>${lnk(P.word,'목줄')}${lnk(P.word,'하네스')}</div>
+<div class="box"><h4>옷·반다나</h4><p style="font-size:15px;line-height:1.6">채워주는 컬러 ${S.sw[1][0]}를 포인트로. 부족한 기운을 입혀 주세요.</p>${lnk(S.word,'옷')}${lnk(S.word,'반다나')}</div>
+<div class="box"><h4>방석·담요</h4><p style="font-size:15px;line-height:1.6">쉬는 자리는 ${soft(P)} 계열로 차분하고 편안하게.</p>${lnk(P.word,'방석')}${lnk(P.word,'담요')}</div>
+<div class="box"><h4>프로필 사진 배경</h4><p style="font-size:15px;line-height:1.6">${P.sw[1][0]} 벽이나 천 앞에서 찍으면 화보 느낌이 나요.</p>${lnk(P.word,'촬영 배경 천')}</div>
 </div>
 <p><b>행운의 산책</b><br>${esc(name)}의 기운을 채우는 방향은 <b>${S.dir}</b>, 시간대는 <b>${S.time}</b>이에요. 가끔 이 방향, 이 시간에 산책해 보세요.</p>
-<p class="note" style="color:var(--sub)">오행에 따른 색(목 청·화 적·토 황·금 백·수 흑)과 방위를 바탕으로 한 재미용 추천이에요. 시간대는 해당 기운의 지지 시각 기준이에요.</p>`;
+<p class="note" style="color:var(--sub)">오행에 따른 색(목 청·화 적·토 황·금 백·수 흑)과 방위를 바탕으로 한 재미용 추천이에요. 시간대는 해당 기운의 지지 시각 기준이에요.</p>${Object.keys(AF_LINKS).length ? '<p class="note" style="color:var(--sub)">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' : ''}`;
+  document.querySelectorAll('#pcbody a.clink').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '색깔 소품 클릭 · ' + a.dataset.item, ref: '사이트 안 이동', device: DEVICE })));
 }
 function renderMore(name, a, pet, mode) {
   const B = mode === 'birth';
