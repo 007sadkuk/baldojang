@@ -801,8 +801,8 @@ function renderColor(name, pet, kind) {
 <p><b>채워주는 컬러는 ${S.name}.</b> ${esc(name)}에게 ${pet.counts[sup] === 0 ? '없는' : '적은'} ${EL[sup].ko}(${EL[sup].han}) 기운의 색이에요. 소품 하나로 포인트를 주면 기운의 균형을 맞춰 줘요.</p>${sws(S)}
 <div class="cchips"><span>채워주는 아이템</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(S.word, i)).join('')}</div>
 <div class="use">
-<div class="box"><h4>${kind === 'cat' ? '목걸이·이름표' : '목줄·하네스'}</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p></div>
-<div class="box"><h4>${kind === 'cat' ? '스카프·반다나' : '옷·반다나'}</h4><p style="font-size:15px;line-height:1.6">채워주는 컬러 ${S.sw[1][0]}를 포인트로. 부족한 기운을 입혀 주세요.</p></div>
+<div class="box"><h4>${kind === 'cat' ? '목걸이·이름표' : '목줄·하네스'}</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p><div class="cchips">${(kind === 'cat' ? ['목걸이','이름표'] : ['하네스','목줄']).map(i => chip(P.word, i)).join('')}</div></div>
+<div class="box"><h4>${kind === 'cat' ? '스카프·반다나' : '옷·반다나'}</h4><p style="font-size:15px;line-height:1.6">채워주는 컬러 ${S.sw[1][0]}를 포인트로. 부족한 기운을 입혀 주세요.</p><div class="cchips">${(kind === 'cat' ? ['반다나'] : ['옷','반다나']).map(i => chip(S.word, i)).join('')}</div></div>
 <div class="box"><h4>방석·담요</h4><p style="font-size:15px;line-height:1.6">쉬는 자리는 ${soft(P)} 계열로 차분하고 편안하게.</p></div>
 <div class="box"><h4>프로필 사진 배경</h4><p style="font-size:15px;line-height:1.6">${P.sw[1][0]} 벽이나 천 앞에서 찍으면 화보 느낌이 나요.</p>${lnk(P.word,'촬영 배경 천')}</div>
 </div>
