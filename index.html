@@ -152,6 +152,7 @@ input[type=file]{font:15px 'Pretendard',sans-serif;color:var(--sub)}
 #result .goods .good span{font-size:13px;line-height:1.45}
 #result .goods h4{grid-column:1/-1}
 @media(min-width:760px){#result .goods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.topad{margin:0;padding:12px 20px;font-size:14px;font-weight:600;line-height:1.5;border-bottom:2px solid var(--red);background:var(--bg)}
 .sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.sw{display:grid;gap:8px}.sw i{display:block;aspect-ratio:1;border-radius:10px;border:1px solid rgba(128,128,128,.25)}.sw b{font-size:14px;font-weight:700}.sw small{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .dgrid{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.dgrid>label{font-weight:700;font-size:16px;padding-right:6px;white-space:nowrap}.dgrid>small{font-size:13px;color:var(--sub);font-weight:600}
@@ -306,6 +307,7 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 </div></section>
 
 <div id="result" hidden aria-live="polite">
+<p class="topad" id="topad" hidden></p>
 <div class="r-photo" id="rphoto"></div>
 <section class="r-head" id="rhead"><div class="wrap">
 <span class="eyebrow" id="rdate"></span>
@@ -645,6 +647,8 @@ $('#f').addEventListener('submit', e => {
 // ---- 결과 화면: 접기/펼치기, 신년운세 모드 배치
 let NY_HOME = null;
 function setupResult(kind) {
+  $('#result').style.scrollMarginTop = ($('#topbar').offsetHeight || 0) + 'px';
+  $('#topad').textContent = '* 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'; $('#topad').hidden = !Object.keys(AF_LINKS).length;
   const ny = location.hash === '#newyear', nys = $('#nysec');
   if (!NY_HOME) NY_HOME = $('#ybody').closest('.sec');
   $('#nyslot').hidden = !ny;
@@ -836,7 +840,8 @@ function renderMore(name, a, pet, mode, kind) {
 <div class="chips">${months.map(x => `<span>${x.lab} · ${x.key}</span>`).join('')}</div>
 <p style="margin-top:14px">${good.length ? `<b>기운이 좋은 달</b> ${good.join(', ')} · ` : ''}${care.length ? `<b>천천히 가면 좋은 달</b> ${care.join(', ')}` : '크게 눌리는 달은 없어요.'}</p>
 <p class="note" style="color:var(--sub)">${NY}년 ${SAJU.han(np)}의 ${EL[ne].ko}(${EL[ne].han}) 기운과 ${esc(name)}의 일간 ${SAJU.STEMS[pet.dayStem]}${EL[pe].ko}(${EL[pe].han})을 비교했어요. 새해는 입춘(2월 4일 무렵)부터 시작되고, 달별 흐름은 입춘부터 이어지는 절기 기준의 월 기둥으로 계산했어요. 재미로 봐 주세요.</p>
-<div class="cchips"><span>${NY}년 행운 컬러 소품</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => mkChip(kind === 'cat' ? '고양이' : '강아지', PAL[ne].word, i)).join('')}</div>`;
+<div class="cchips"><span>${NY}년 행운 컬러 소품</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => mkChip(kind === 'cat' ? '고양이' : '강아지', PAL[ne].word, i)).join('')}</div>
+<p class="note" style="color:var(--sub)">* 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`;
       document.querySelectorAll('#nybody a.clink').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '신년 소품 클릭 · ' + a.dataset.item, ref: '사이트 안 이동', device: DEVICE })));
     }
   }
