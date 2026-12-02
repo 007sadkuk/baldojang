@@ -538,6 +538,12 @@ const GOODS = [
  [['그루밍 브러시','깔끔쟁이를 위한 털 정리'],['자동 급식기','규칙적인 하루를 좋아하는 아이에게'],['장난감 정리함','제자리에 있어야 마음이 편한 타입'],['샴푸','깔끔한 목욕 시간'],['식기','정돈된 식사 자리'],['배변패드','깨끗한 환경을 좋아하는 아이에게']],
  [['자동 급수기','물 기운 아이에게 늘 신선한 물'],['숨숨집','조용히 관찰할 수 있는 아지트'],['창문 해먹','바깥 구경이 취미인 관찰자'],['담요','조용히 몸을 말고 쉬는 자리'],['이동가방','안정적인 이동 공간'],['간식','차분한 아이의 소소한 즐거움']]];
 
+const GOODS_CAT = [
+ [['노즈워크 장난감','호기심을 키워주는 탐색 놀이'],['스크래처','나무결을 긁으며 기운 푸는 시간'],['캣타워','높은 곳을 좋아하는 탐험가에게']],
+ [['낚싯대 장난감','쫓고 뛰는 놀이로 열기 발산'],['공 장난감','넘치는 에너지를 쏟을 곳'],['캣터널','숨고 튀어나오는 사냥 놀이']],
+ [['마약방석','묵직한 아이에게 어울리는 포근한 자리'],['쿠션 하우스','나만의 안정적인 공간'],['도넛 방석','느긋하게 몸을 말고 쉬는 곳']],
+ [['그루밍 브러시','깔끔쟁이를 위한 털 정리'],['자동 급식기','규칙적인 하루를 좋아하는 아이에게'],['고양이 화장실','깨끗한 환경이 중요한 깔끔쟁이']],
+ [['자동 급수기','물 기운 아이에게 늘 신선한 물'],['숨숨집','조용히 관찰할 수 있는 아지트'],['창문 해먹','바깥 구경이 취미인 관찰자']]];
 const YEAR = {
  same:{key:'친구운',desc:'올해의 기운이 아이와 같은 오행이에요. 비슷한 기운이 모이는 해라 새 친구(사람·동물)를 만날 일이 많아요.',lines:[['산책·놀이','동네 친구가 늘어나는 해. 새로운 산책 메이트를 만들어 보세요.'],['쉼·컨디션','에너지가 한쪽으로 쏠리기 쉬워요. 노는 날과 쉬는 날을 나눠 주세요.'],['관계','고집이 비슷한 친구와는 부딪힐 수도 있어요. 첫 만남은 천천히.']]},
  help:{key:'도움운',desc:'올해의 기운이 아이의 기운을 낳아 북돋아요. 컨디션과 기분이 좋은 편안한 한 해예요.',lines:[['산책·놀이','새로운 놀이를 가르치기 좋은 해. 배우는 속도가 빨라요.'],['쉼·컨디션','몸도 마음도 안정적인 흐름. 지금의 루틴을 잘 지켜 주세요.'],['관계','가족의 사랑을 듬뿍 받는 해. 애교가 늘어날지도 몰라요.']]},
@@ -681,8 +687,8 @@ function render(name, kind, a, b, o, tm, tb) {
     return goodCard(g[0], descOf(g), `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`, false, g[0]);
   }).join('');
   const gh = t => `<h4 style="grid-column:1/-1;margin:8px 0 0">${t}</h4>`;
-  $('#goods').innerHTML = gh(`${esc(nm)}의 ${EL[ei].ko}(${EL[ei].han}) 기운을 북돋는 물건`) + goodsOf(GOODS[ei].slice(0, 3), g => g[1])
-    + gh(`${esc(nm)}에게 ${pet.counts[sup] === 0 ? '없는' : '적은'} ${EL[sup].ko}(${EL[sup].han}) 기운을 채우는 물건`) + goodsOf(GOODS[sup].slice(0, 3), () => `${EL[sup].ko} 기운을 채워 주는 아이템이에요`) + adCard;
+  $('#goods').innerHTML = gh(`${esc(nm)}의 ${EL[ei].ko}(${EL[ei].han}) 기운을 북돋는 물건`) + goodsOf((kind === 'cat' ? GOODS_CAT : GOODS)[ei].slice(0, 3), g => g[1])
+    + gh(`${esc(nm)}에게 ${pet.counts[sup] === 0 ? '없는' : '적은'} ${EL[sup].ko}(${EL[sup].han}) 기운을 채우는 물건`) + goodsOf((kind === 'cat' ? GOODS_CAT : GOODS)[sup].slice(0, 3), () => `${EL[sup].ko} 기운을 채워 주는 아이템이에요`) + adCard;
   document.querySelectorAll('#goods a.good:not(.adcard)').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '상품 링크 클릭 · ' + a.dataset.item + (a.rel.includes('sponsored') ? ' (제휴)' : ' (검색)'), ref: '사이트 안 이동', device: DEVICE })));
   document.querySelectorAll('.adcard').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '킁킁세제 카드 클릭 · ' + a.dataset.w, ref: '사이트 안 이동', device: DEVICE })));
   $('#savemsg').textContent = '';
@@ -755,12 +761,12 @@ function renderColor(name, pet, kind) {
   const lnk = (w, item) => { const q = sp + ' ' + item + ' ' + w, af = AF_LINKS[q], href = af && af.length ? af[0][1] : shop(w, item); return `<a class="good clink" data-item="${esc(q)}" style="padding:0;background:none" href="${href}" target="_blank" rel="${af && af.length ? 'noopener sponsored' : 'noopener'}"><u>${esc(w)} ${esc(item)} 보기 →</u></a>`; };
   const shop = (w, item) => `https://www.coupang.com/np/search?q=${encodeURIComponent(sp + ' ' + item + ' ' + w)}`;
   $('#pcbody').innerHTML = `<p><b>${esc(name)}의 컬러는 ${P.name}.</b> 일간 ${SAJU.STEMS[pet.dayStem]}의 ${EL[me].ko}(${EL[me].han}) 기운을 담은, ${P.mood} 색이에요. 가장 잘 어울리는 메인 컬러예요. 기운을 더 북돋아 줘요.</p>${sws(P)}
-<div class="cchips"><span>북돋는 아이템</span>${['하네스','목줄','이름표','반다나','옷'].map(i => chip(P.word, i)).join('')}</div>
+<div class="cchips"><span>북돋는 아이템</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(P.word, i)).join('')}</div>
 <p><b>채워주는 컬러는 ${S.name}.</b> ${esc(name)}에게 ${pet.counts[sup] === 0 ? '없는' : '적은'} ${EL[sup].ko}(${EL[sup].han}) 기운의 색이에요. 소품 하나로 포인트를 주면 기운의 균형을 맞춰 줘요.</p>${sws(S)}
-<div class="cchips"><span>채워주는 아이템</span>${['하네스','목줄','이름표','반다나','옷'].map(i => chip(S.word, i)).join('')}</div>
+<div class="cchips"><span>채워주는 아이템</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(S.word, i)).join('')}</div>
 <div class="use">
-<div class="box"><h4>목줄·하네스</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p></div>
-<div class="box"><h4>옷·반다나</h4><p style="font-size:15px;line-height:1.6">채워주는 컬러 ${S.sw[1][0]}를 포인트로. 부족한 기운을 입혀 주세요.</p></div>
+<div class="box"><h4>${kind === 'cat' ? '목걸이·이름표' : '목줄·하네스'}</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p></div>
+<div class="box"><h4>${kind === 'cat' ? '스카프·반다나' : '옷·반다나'}</h4><p style="font-size:15px;line-height:1.6">채워주는 컬러 ${S.sw[1][0]}를 포인트로. 부족한 기운을 입혀 주세요.</p></div>
 <div class="box"><h4>방석·담요</h4><p style="font-size:15px;line-height:1.6">쉬는 자리는 ${soft(P)} 계열로 차분하고 편안하게.</p></div>
 <div class="box"><h4>프로필 사진 배경</h4><p style="font-size:15px;line-height:1.6">${P.sw[1][0]} 벽이나 천 앞에서 찍으면 화보 느낌이 나요.</p>${lnk(P.word,'촬영 배경 천')}</div>
 </div>
@@ -1087,6 +1093,7 @@ function walkFor(pet, name) {
 const starStr = s => '★'.repeat(s) + '☆'.repeat(5 - s);
 // ---- 상품 링크 설정: 쿠팡 파트너스 '간편 링크'로 만든 주소를 "검색어": "주소" 형태로 채우면 제휴 링크로 바뀌어요
 // 형식: '강아지 아이템이름': [ ['상품명(없으면 빈칸)', '링크'], ... ]  — 아이템당 최대 3개 권장
+const CAT_COLOR_ITEMS = ['목걸이','이름표','반다나','방석','담요'];
 const AF_LINKS = {
   "강아지 노즈워크 장난감": [['', 'https://link.coupang.com/a/i8PMDAcYIm'], ['', 'https://link.coupang.com/a/i8PUhDFztk'], ['', 'https://link.coupang.com/a/i8PXv2PCMK']],
   "강아지 공 장난감": [['', 'https://link.coupang.com/a/i8TuSkmKQe'], ['', 'https://link.coupang.com/a/i8TvD6VBbo'], ['', 'https://link.coupang.com/a/i8TwvJLOmq']],
