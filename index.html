@@ -298,7 +298,7 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <div style="display:none"><input type="hidden" id="btime" class="tm" aria-label="데려온 시간"></div>
 <button type="button" id="tmtoggle" class="tmlink">태어난 시간도 알아요</button>
 <div id="tmrow" class="tmrow" hidden><label for="btime2">태어난 시간 <span style="font-weight:400;color:var(--sub)">(선택)</span></label><input type="hidden" id="btime2" class="tm" aria-label="태어난 시간"></div>
-<span class="hint">우리 가족이 된 날이나 태어난 날 중 하나는 꼭 적어 주세요. 둘 다 적으면 더 정확해요.<br>숫자만 적어도 돼요. (예: 20230503)</span></div>
+<span class="hint">우리 가족이 된 날이나 태어난 날 중 하나는 꼭 적어 주세요. 둘 다 적으면 더 정확해요.<br>숫자만 적어도 돼요. (예: 20230503 또는 230503)</span></div>
 <div class="f"><label for="photo">아이 사진 <span style="font-weight:400;color:var(--sub)">(선택)</span></label><input type="file" id="photo" accept="image/*"><span class="hint">사진은 이 화면 안에서만 쓰이고 어디에도 올라가지 않아요.</span></div>
 <div class="f"><label for="owner">보호자 생년월일 <span style="font-weight:400;color:var(--sub)">(선택 · 넣으면 궁합이 나와요)</span></label><input type="text" id="owner" class="dt" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="1990.03.15"><span class="hint">궁합을 보려면 넣어 주세요. 음력 생일이라면 양력으로 바꿔 넣어 주세요.</span></div>
 <p class="err" id="err" role="alert"></p>
@@ -586,11 +586,12 @@ const jo = (w,a,b) => { const c = w.charCodeAt(w.length-1); return (c>=0xAC00&&c
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = d => `${d[0]}. ${d[1]}. ${d[2]}.`;
 const fmtIn = v => { v = String(v||''); const p = v.split(/\D+/);
-  if (!/\D/.test(v) || p[0].length > 4) { const d = v.replace(/\D/g,'').slice(0,8); return d.length > 6 ? `${d.slice(0,4)}.${d.slice(4,6)}.${d.slice(6)}` : d.length > 4 ? `${d.slice(0,4)}.${d.slice(4)}` : d; }
+  if (!/\D/.test(v) || p[0].length > 4) { const d = v.replace(/\D/g,'').slice(0,8); return d.length > 6 ? `${d.slice(0,4)}.${d.slice(4,6)}.${d.slice(6)}` : d; }
   let [y, m = '', dd = ''] = p; if (p.length === 2 && m.length > 2) { dd = m.slice(2, 4); m = m.slice(0, 2); }
   return y.slice(0,4) + (p.length > 1 || m ? '.' + m.slice(0,2) : '') + (p.length > 2 || dd ? '.' + dd.slice(0,2) : ''); };
 const parse = v => { const p = String(v||'').split(/\D+/).filter(Boolean); let y, m, dd;
-  if (p.length === 1 && p[0].length === 8) { y = +p[0].slice(0,4); m = +p[0].slice(4,6); dd = +p[0].slice(6); }
+  if (p.length === 1 && p[0].length === 6) { const yy = +p[0].slice(0,2), cy = new Date().getFullYear() % 100; y = (yy <= cy ? 2000 : 1900) + yy; m = +p[0].slice(2,4); dd = +p[0].slice(4); }
+  else if (p.length === 1 && p[0].length === 8) { y = +p[0].slice(0,4); m = +p[0].slice(4,6); dd = +p[0].slice(6); }
   else if (p.length === 3 && p[0].length === 4) { y = +p[0]; m = +p[1]; dd = +p[2]; } else return null;
   const t = new Date(Date.UTC(y, m-1, dd)); return (t.getUTCFullYear()===y && t.getUTCMonth()===m-1 && t.getUTCDate()===dd) ? [y,m,dd] : null; };
 const num = p => p[0]*10000 + p[1]*100 + p[2];
