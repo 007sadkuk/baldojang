@@ -76,10 +76,10 @@ input[type=file]{font:15px 'Pretendard',sans-serif;color:var(--sub)}
 .err{color:var(--red);font-weight:700;font-size:15px;min-height:1em}
 /* result */
 #result[hidden]{display:none}
-.r-photo{height:clamp(360px,52vw,560px);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.r-photo{height:clamp(230px,52vw,560px);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .r-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.r-photo .han{font-size:clamp(220px,34vw,380px);line-height:1;opacity:.9}
-.r-head{padding:clamp(40px,5vw,72px) 0}
+.r-photo .han{font-size:clamp(150px,34vw,380px);line-height:1;opacity:.9}
+.r-head{padding:clamp(24px,5vw,72px) 0}.r-head .racts{display:flex;gap:10px;flex-wrap:wrap}
 .r-head .wrap{display:grid;gap:20px}
 .r-head h2{font-size:clamp(44px,6.4vw,80px);letter-spacing:-.055em}
 .r-head .line{font-size:clamp(20px,2.2vw,24px);font-weight:600;letter-spacing:-.03em}
@@ -296,6 +296,7 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <span class="eyebrow" id="rdate"></span>
 <h2 id="rtitle"></h2>
 <p class="line" id="rline"></p>
+<div class="racts"><button class="btn btn-r btn-s" type="button" id="shareTop">결과 공유하기</button><button class="btn btn-o btn-s" type="button" id="saveTop">카드 저장</button></div>
 <div class="chips" id="rchips"></div>
 <div class="pil" id="rpil"></div>
 <p class="note" id="rnote"></p>
@@ -673,11 +674,15 @@ function render(name, kind, a, b, o, tm, tb) {
   $('#adnote').textContent = afHas ? '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.' : '아래 쿠팡 링크는 상품 검색으로 연결되는 일반 링크예요.';
   const adCard = `<a class="good adcard" data-w="추천 아이템" href="${AD_URL}" target="_blank" rel="noopener"><b>킁킁세제</b><span>${sp}와 함께 사는 집을 산뜻하게</span><u>상품 보러 가기 →</u></a>`;
   const goodCard = (title, desc, href, aff, item) => `<a class="good" data-item="${esc(item)}" href="${href}" target="_blank" rel="${aff ? 'noopener sponsored' : 'noopener'}"><b>${esc(title)}</b><span>${esc(desc)}</span><u>상품 보러 가기 →</u></a>`;
-  $('#goods').innerHTML = GOODS[ei].map(g => {
+  const cand = [0,1,2,3,4].filter(x => x !== ei), mn = Math.min(...cand.map(x => pet.counts[x])), sup = cand.find(x => pet.counts[x] === mn);
+  const goodsOf = (list, descOf) => list.map(g => {
     const q = sp + ' ' + g[0], af = AF_LINKS[q];
-    if (af && af.length) return af.map((p, n) => goodCard(p[0] || (af.length > 1 ? g[0] + ' 추천 ' + (n + 1) : g[0]), g[1], p[1], true, g[0] + (p[0] ? ' · ' + p[0] : ' #' + (n + 1)))).join('');
-    return goodCard(g[0], g[1], `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`, false, g[0]);
-  }).join('') + adCard;
+    if (af && af.length) return af.map((p, n) => goodCard(p[0] || (af.length > 1 ? g[0] + ' 추천 ' + (n + 1) : g[0]), descOf(g), p[1], true, g[0] + (p[0] ? ' · ' + p[0] : ' #' + (n + 1)))).join('');
+    return goodCard(g[0], descOf(g), `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`, false, g[0]);
+  }).join('');
+  const gh = t => `<h4 style="grid-column:1/-1;margin:8px 0 0">${t}</h4>`;
+  $('#goods').innerHTML = gh(`${esc(nm)}의 ${EL[ei].ko}(${EL[ei].han}) 기운을 북돋는 물건`) + goodsOf(GOODS[ei].slice(0, 3), g => g[1])
+    + gh(`${esc(nm)}에게 ${pet.counts[sup] === 0 ? '없는' : '적은'} ${EL[sup].ko}(${EL[sup].han}) 기운을 채우는 물건`) + goodsOf(GOODS[sup].slice(0, 3), () => `${EL[sup].ko} 기운을 채워 주는 아이템이에요`) + adCard;
   document.querySelectorAll('#goods a.good:not(.adcard)').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '상품 링크 클릭 · ' + a.dataset.item + (a.rel.includes('sponsored') ? ' (제휴)' : ' (검색)'), ref: '사이트 안 이동', device: DEVICE })));
   document.querySelectorAll('.adcard').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '킁킁세제 카드 클릭 · ' + a.dataset.w, ref: '사이트 안 이동', device: DEVICE })));
   $('#savemsg').textContent = '';
@@ -750,9 +755,9 @@ function renderColor(name, pet, kind) {
   const lnk = (w, item) => { const q = sp + ' ' + item + ' ' + w, af = AF_LINKS[q], href = af && af.length ? af[0][1] : shop(w, item); return `<a class="good clink" data-item="${esc(q)}" style="padding:0;background:none" href="${href}" target="_blank" rel="${af && af.length ? 'noopener sponsored' : 'noopener'}"><u>${esc(w)} ${esc(item)} 보기 →</u></a>`; };
   const shop = (w, item) => `https://www.coupang.com/np/search?q=${encodeURIComponent(sp + ' ' + item + ' ' + w)}`;
   $('#pcbody').innerHTML = `<p><b>${esc(name)}의 컬러는 ${P.name}.</b> 일간 ${SAJU.STEMS[pet.dayStem]}의 ${EL[me].ko}(${EL[me].han}) 기운을 담은, ${P.mood} 색이에요. 가장 잘 어울리는 메인 컬러예요. 기운을 더 북돋아 줘요.</p>${sws(P)}
-<div class="cchips"><span>북돋는 아이템</span>${['하네스','목줄','방석','담요','이름표'].map(i => chip(P.word, i)).join('')}</div>
+<div class="cchips"><span>북돋는 아이템</span>${['하네스','목줄','이름표','반다나','옷'].map(i => chip(P.word, i)).join('')}</div>
 <p><b>채워주는 컬러는 ${S.name}.</b> ${esc(name)}에게 ${pet.counts[sup] === 0 ? '없는' : '적은'} ${EL[sup].ko}(${EL[sup].han}) 기운의 색이에요. 소품 하나로 포인트를 주면 기운의 균형을 맞춰 줘요.</p>${sws(S)}
-<div class="cchips"><span>채워주는 아이템</span>${['반다나','옷','리본','이름표','하네스'].map(i => chip(S.word, i)).join('')}</div>
+<div class="cchips"><span>채워주는 아이템</span>${['하네스','목줄','이름표','반다나','옷'].map(i => chip(S.word, i)).join('')}</div>
 <div class="use">
 <div class="box"><h4>목줄·하네스</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p></div>
 <div class="box"><h4>옷·반다나</h4><p style="font-size:15px;line-height:1.6">채워주는 컬러 ${S.sw[1][0]}를 포인트로. 부족한 기운을 입혀 주세요.</p></div>
@@ -1060,6 +1065,8 @@ function saveCanvas(cv, msg, label, imgId) {
 }
 
 $('#shareRes').addEventListener('click', () => openShare('res'));
+$('#shareTop').addEventListener('click', () => $('#shareRes').click());
+$('#saveTop').addEventListener('click', () => $('#save').click());
 
 // ---- 오늘의 산책운
 const WALK = {
