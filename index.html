@@ -674,7 +674,7 @@ function render(name, kind, a, b, o, tm, tb) {
   const goodCard = (title, desc, href, aff, item) => `<a class="good" data-item="${esc(item)}" href="${href}" target="_blank" rel="${aff ? 'noopener sponsored' : 'noopener'}"><b>${esc(title)}</b><span>${esc(desc)}</span><u>상품 보러 가기 →</u></a>`;
   $('#goods').innerHTML = GOODS[ei].map(g => {
     const q = sp + ' ' + g[0], af = AF_LINKS[q];
-    if (af && af.length) return af.map(p => goodCard(p[0] || g[0], g[1], p[1], true, g[0] + (p[0] ? ' · ' + p[0] : ''))).join('');
+    if (af && af.length) return af.map((p, n) => goodCard(p[0] || (af.length > 1 ? g[0] + ' 추천 ' + (n + 1) : g[0]), g[1], p[1], true, g[0] + (p[0] ? ' · ' + p[0] : ' #' + (n + 1)))).join('');
     return goodCard(g[0], g[1], `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`, false, g[0]);
   }).join('') + adCard;
   document.querySelectorAll('#goods a.good:not(.adcard)').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '상품 링크 클릭 · ' + a.dataset.item + (a.rel.includes('sponsored') ? ' (제휴)' : ' (검색)'), ref: '사이트 안 이동', device: DEVICE })));
@@ -1077,8 +1077,18 @@ const starStr = s => '★'.repeat(s) + '☆'.repeat(5 - s);
 // ---- 상품 링크 설정: 쿠팡 파트너스 '간편 링크'로 만든 주소를 "검색어": "주소" 형태로 채우면 제휴 링크로 바뀌어요
 // 형식: '강아지 아이템이름': [ ['상품명(없으면 빈칸)', '링크'], ... ]  — 아이템당 최대 3개 권장
 const AF_LINKS = {
-  '강아지 노즈워크 장난감': [['', 'https://link.coupang.com/a/i8M8C7ayES']],
-  '강아지 원목 장난감': [['딩동펫 커피나무 스틱 강아지 장난감', 'https://link.coupang.com/a/i8NBxMiLh6']],
+  "강아지 노즈워크 장난감": [['', 'https://link.coupang.com/a/i8PMDAcYIm'], ['', 'https://link.coupang.com/a/i8PUhDFztk'], ['', 'https://link.coupang.com/a/i8PXv2PCMK']],
+  "강아지 터그 장난감": [['', 'https://link.coupang.com/a/i8PYIpr6yG'], ['', 'https://link.coupang.com/a/i8PZ80Q4Rg'], ['', 'https://link.coupang.com/a/i8P0LkZeHk']],
+  "강아지 원목 장난감": [['', 'https://link.coupang.com/a/i8P11EeKoS'], ['', 'https://link.coupang.com/a/i8P20jyyMC'], ['', 'https://link.coupang.com/a/i8P3NyF1Qy']],
+  "강아지 마약방석": [['', 'https://link.coupang.com/a/i8QgsMxBxA'], ['', 'https://link.coupang.com/a/i8Qh45xUWq'], ['', 'https://link.coupang.com/a/i8QiX6By1I']],
+  "강아지 쿠션 하우스": [['', 'https://link.coupang.com/a/i8Qj9yFPvE'], ['', 'https://link.coupang.com/a/i8Qy4dRGg0'], ['', 'https://link.coupang.com/a/i8Qz4TOeYe']],
+  "강아지 도넛 방석": [['', 'https://link.coupang.com/a/i8QBEibCzk'], ['', 'https://link.coupang.com/a/i8QCWswuMm'], ['', 'https://link.coupang.com/a/i8QD2JCtyu']],
+  "강아지 그루밍 브러시": [['', 'https://link.coupang.com/a/i8QGh2l95w'], ['', 'https://link.coupang.com/a/i8QHflEHYa'], ['', 'https://link.coupang.com/a/i8QJOKPECi']],
+  "강아지 자동 급식기": [['', 'https://link.coupang.com/a/i8QU5P2sE0'], ['', 'https://link.coupang.com/a/i8QWtrNLTo'], ['', 'https://link.coupang.com/a/i8QXNxy9ee']],
+  "강아지 장난감 정리함": [['', 'https://link.coupang.com/a/i8QYT4xO4O'], ['', 'https://link.coupang.com/a/i8QZZtIRlQ'], ['', 'https://link.coupang.com/a/i8Q3NpuHbo']],
+  "강아지 자동 급수기": [['', 'https://link.coupang.com/a/i8Q4Xua9GS'], ['', 'https://link.coupang.com/a/i8Q5UZujSK'], ['', 'https://link.coupang.com/a/i8RnlESg1Y']],
+  "강아지 숨숨집": [['', 'https://link.coupang.com/a/i8RAcTV51U'], ['', 'https://link.coupang.com/a/i8RAP2xEPs'], ['', 'https://link.coupang.com/a/i8RCPXhiWi']],
+  "강아지 창문 해먹": [['', 'https://link.coupang.com/a/i8REkuAkBE'], ['', 'https://link.coupang.com/a/i8REU8s44G'], ['', 'https://link.coupang.com/a/i8RFNMg2V2']],
 };
 const AD_URL = 'https://smartstore.naver.com/siume/products/13628467515';
 function renderExtra(nm, pet, kind, el) {
