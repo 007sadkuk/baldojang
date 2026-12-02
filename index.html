@@ -327,16 +327,13 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <div class="sec"><h3>이런 아이예요</h3><div class="body" id="rabout"></div></div>
 <div class="sec"><h3>알아두면 좋아요</h3><div class="three" id="rlists"></div></div>
 <div class="sec"><h3>다섯 기운</h3><div class="body"><div id="rbars" style="display:grid;gap:12px;max-width:520px"></div><div id="relx" style="display:grid;gap:12px"></div></div></div>
-<div class="sec" hidden><h3>가족이 된 계절</h3><div class="body" id="rseason"></div></div>
 <div class="sec" id="rbirthsec" hidden><h3>태어난 날로 보면</h3><div class="body" id="rbirth"></div></div>
 </div></section>
 <div class="grph"><div class="wrap"><span>02</span><h2>오늘과 올해</h2><p>산책운 · 퍼스널 컬러 · 올해 운세 · 별명</p></div></div>
 <section class="more"><div class="wrap">
 <div class="sec"><h3 id="walktitle">오늘의 산책운</h3><div class="body" id="walkbody"></div></div>
 <div class="sec"><h3>발도장<br>퍼스널 컬러</h3><div class="body" id="pcbody" style="max-width:820px"></div></div>
-<div class="sec" hidden><h3 id="ytitle">올해의 운세</h3><div class="body" id="ybody"></div></div>
 <div class="sec" id="nysec"><h3 id="nytitle"></h3><div class="body" id="nybody"></div></div>
-<div class="sec" hidden><h3>기운을 채우는 별명</h3><div class="body" id="nickbody"></div></div>
 </div></section>
 <section class="shop"><div class="wrap">
 <div class="sec keep"><h3 id="shoptitle"></h3><div>
@@ -651,7 +648,7 @@ function setupResult(kind) {
   $('#result').style.scrollMarginTop = ($('#topbar').offsetHeight || 0) + 'px';
   $('#topad').textContent = '* 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'; $('#topad').hidden = !Object.keys(AF_LINKS).length;
   const ny = location.hash === '#newyear', nys = $('#nysec');
-  if (!NY_HOME) NY_HOME = $('#ybody').closest('.sec');
+  if (!NY_HOME) NY_HOME = $('#pcbody').closest('.sec');
   $('#nyslot').hidden = !ny;
   if (ny) $('#nyslot .wrap').appendChild(nys); else NY_HOME.after(nys);
   document.querySelectorAll('#result .sec:not(.keep)').forEach(x => x.classList.add('col'));
@@ -690,7 +687,6 @@ function render(name, kind, a, b, o, tm, tb) {
   ex += miss.length ? miss.map(i => `<p><b>없는 기운 · ${EL[i].ko}(${EL[i].han})</b><br>${esc(MISSING[i])}</p>`).join('') : `<p><b>빠진 기운 없음</b><br>다섯 기운을 모두 갖췄어요. 균형 잡힌 아이예요.</p>`;
   $('#relx').innerHTML = ex;
   const ss = SEASON[seasonOf(pet.pillars[1][1])];
-  $('#rseason').innerHTML = `<p><b>${ss[0]} · ${SAJU.han(pet.pillars[1])}월</b><br>${esc(ss[1])}</p>`;
   if (sameDay) { $('#rbirthsec').hidden = false;
     $('#rbirth').innerHTML = `<p><b>우리 집에서 태어난 아이</b><br>태어난 날이 곧 가족이 된 날이라, 타고난 기질과 가족이 된 날의 기운이 하나예요. 첫 숨부터 이 집 아이였던 거죠.</p>`;
   } else if (a && b) { const bc = SAJU.chart(...b, ...(tb || [])), bt = bc.dayStem; $('#rbirthsec').hidden = false;
@@ -824,8 +820,6 @@ function renderMore(name, a, pet, mode, kind) {
   const ye = SAJU.STEM_EL[yp[0]], pe = SAJU.STEM_EL[pet.dayStem];
   const k = ye === pe ? 'same' : (ye + 1) % 5 === pe ? 'help' : (pe + 1) % 5 === ye ? 'out' : (ye + 2) % 5 === pe ? 'test' : 'win';
   const Y = YEAR[k], br = brRel(yp[1], pet.dayBr);
-  $('#ytitle').innerHTML = `${yy}년 <span class="han">${SAJU.han(yp)}</span>년<br>${Y.key}`;
-  $('#ybody').innerHTML = `<p>${esc(Y.desc)}${br ? ' ' + esc(YBR[br]) : ''}</p><div class="three">${Y.lines.map(l => `<div class="box"><h4>${l[0]}</h4><p style="font-size:16px;line-height:1.6">${esc(l[1])}</p></div>`).join('')}</div><p class="note" style="color:var(--sub)">올해 ${SAJU.han(yp)}의 ${EL[ye].ko}(${EL[ye].han}) 기운과 ${esc(name)}의 일간 ${SAJU.STEMS[pet.dayStem]}${EL[pe].ko}(${EL[pe].han})을 비교했어요. 연도는 입춘 기준으로 바뀌어요. 재미로 봐 주세요.</p>`;
   // 신년운세 (다음 해)
   { const NY = 2027, NY_OPEN = false, show = NY_OPEN && tp[0] <= NY;
     $('#nysec').hidden = !show;
@@ -861,7 +855,6 @@ function renderMore(name, a, pet, mode, kind) {
     (ms ? `<div><small>다음 기념</small><b>${won(ms)}일 · D-${won(A + ms - 1 - T)}</b><small>${fmt(msDate)}</small></div>` : '');
   const miss = pet.counts.map((n, i) => n === 0 ? i : -1).filter(i => i >= 0);
   const mn = Math.min(...pet.counts), tgt = miss.length ? miss : pet.counts.map((n, i) => n === mn ? i : -1).filter(i => i >= 0).slice(0, 2);
-  $('#nickbody').innerHTML = `<p>${esc(name)}에게 ${miss.length ? '없는' : '상대적으로 적은'} 기운을 이름의 뜻으로 채워 보는 별명이에요. 둘째 이름을 지을 때 참고해도 좋아요.</p>` +
     tgt.map(i => `<div class="box"><h4>${EL[i].ko}(${EL[i].han}) 기운을 채우는 이름</h4><div class="nick">${NICK[i].ko.concat(NICK[i].en).map(w => `<span>${esc(w)}</span>`).join('')}</div></div>`).join('') +
     `<p class="note" style="color:var(--sub)">한글 발음으로 오행을 나누는 '소리오행'은 기준이 갈려서 쓰지 않고, 이름의 뜻으로만 골랐어요.</p>`;
   $('#famres').innerHTML = ''; $('#sibres').innerHTML = ''; $('#famerr').textContent = ''; $('#siberr').textContent = ''; $('#savemsg2').textContent = '';
