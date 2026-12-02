@@ -652,10 +652,7 @@ function setupResult(kind) {
   if (!NY_HOME) NY_HOME = $('#pcbody').closest('.sec');
   $('#nyslot').hidden = !ny;
   if (ny) $('#nyslot .wrap').appendChild(nys); else NY_HOME.after(nys);
-  document.querySelectorAll('#result .sec:not(.keep)').forEach(x => x.classList.add('col'));
-  const open = ny ? ['#nysec'] : ['#rabout', '#nysec'];
-  open.forEach(q => { const e = $(q); const sec = e && (e.classList.contains('sec') ? e : e.closest('.sec')); if (sec) sec.classList.remove('col'); });
-  if (!ny) $('#nysec').classList.add('col');
+  document.querySelectorAll('#result .sec').forEach(x => x.classList.remove('col')); // 처음부터 모두 펼침
   // 상품 더 보기
   let prev = '', extra = 0;
   document.querySelectorAll('#goods a.good:not(.adcard)').forEach(a => { const b = a.dataset.item.split(/ #| · /)[0]; if (b === prev) { a.hidden = true; extra++; } prev = b; });
@@ -809,8 +806,8 @@ function renderColor(name, pet, kind) {
 <div class="box"><h4>프로필 사진 배경</h4><p style="font-size:15px;line-height:1.6">${P.sw[1][0]} 벽이나 천 앞에서 찍으면 화보 느낌이 나요.</p>${lnk(P.word,'촬영 배경 천')}</div>
 </div>
 <p><b>행운의 산책</b><br>${esc(name)}의 기운을 채우는 방향은 <b>${S.dir}</b>, 시간대는 <b>${S.time}</b>이에요. 가끔 이 방향, 이 시간에 산책해 보세요.</p>
-<p class="note" style="color:var(--sub)">오행에 따른 색(목 청·화 적·토 황·금 백·수 흑)과 방위를 바탕으로 한 재미용 추천이에요. 시간대는 해당 기운의 지지 시각 기준이에요.</p>${Object.keys(AF_LINKS).length ? '<p class="note" style="color:var(--sub)">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' : ''}`;
-  $('#shopcolor').innerHTML = `<h4 style="margin:18px 0 8px">${esc(name)}의 컬러 소품</h4><div class="cchips"><span>북돋는 ${P.word}</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(P.word, i)).join('')}</div><div class="cchips"><span>채우는 ${S.word}</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(S.word, i)).join('')}</div>`;
+<p class="note" style="color:var(--sub)">오행에 따른 색(목 청·화 적·토 황·금 백·수 흑)과 방위를 바탕으로 한 재미용 추천이에요. 시간대는 해당 기운의 지지 시각 기준이에요.</p><p class="note" style="color:var(--sub)">${afNote()}</p>`;
+  $('#shopcolor').innerHTML = `<h4 style="margin:18px 0 8px">${esc(name)}의 컬러 소품</h4><div class="cchips"><span>북돋는 ${P.word}</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(P.word, i)).join('')}</div><div class="cchips"><span>채우는 ${S.word}</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(S.word, i)).join('')}</div><p class="note" style="color:var(--sub);margin:8px 0 0">${afNote()}</p>`;
   document.querySelectorAll('#pcbody a.clink, #shopcolor a.clink').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '색깔 소품 클릭 · ' + a.dataset.item, ref: '사이트 안 이동', device: DEVICE })));
 }
 const mkChip = (sp, w, item) => { const q = sp + ' ' + item + ' ' + w, af = AF_LINKS[q], href = af && af.length ? af[0][1] : `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}`; return `<a class="cchip clink" data-item="${esc(q)}" href="${href}" target="_blank" rel="${af && af.length ? 'noopener sponsored' : 'noopener'}">${esc(w)} ${esc(item)} →</a>`; };
@@ -1197,6 +1194,7 @@ const AF_ALL = {
   "강아지 옷 네이비": [['', 'https://link.coupang.com/a/i8UpIHFmMe']],
 };
 const AF_LINKS = AF_ON ? AF_ALL : {};
+const afNote = () => Object.keys(AF_LINKS).length ? '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : '발도장이 직접 골라 본 추천이에요. 이 링크로 받는 대가는 없어요.';
 const AD_URL = 'https://smartstore.naver.com/siume/products/13628467515';
 function renderExtra(nm, pet, kind, el) {
   const w = walkFor(pet, nm);
