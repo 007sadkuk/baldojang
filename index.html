@@ -201,11 +201,11 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 </style>
 </head>
 <body>
-<header class="topbar" id="topbar" hidden><div class="wrap"><a class="logo" href="#"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></a><nav class="links" aria-label="메뉴"><a href="#waiting" data-nav="waiting">가족을 기다리는 아이들</a><a href="#lost" data-nav="lost">집을 찾는 아이들</a><a href="#events" data-nav="events">반려 행사</a><a href="#types">열 가지 성향</a><a href="#saju">사주 보기</a></nav></div></header>
+<header class="topbar" id="topbar" hidden><div class="wrap"><a class="logo" href="#"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></a><nav class="links" aria-label="메뉴"><a href="#waiting" data-nav="waiting">가족을 기다리는 아이들</a><a href="#lost" data-nav="lost">집을 찾는 아이들</a><a href="#events" data-nav="events">반려 행사</a><a href="#newyear" data-nav="newyear">2027 신년운세</a><a href="#types">열 가지 성향</a><a href="#saju">사주 보기</a></nav></div></header>
 <section class="hero">
 <img src="dog.jpg" alt="녹색 배경지 앞에 앉아 있는 강아지">
 <div class="wrap">
-<nav><a href="#" style="text-decoration:none;color:inherit"><span class="logo"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></span></a><div class="links"><a href="#types">열 가지 성향</a><a href="#waiting">가족을 기다리는 아이들</a><a href="#lost">집을 찾는 아이들</a><a href="#events">반려 행사</a><a href="#saju">궁합 보기</a></div></nav>
+<nav><a href="#" style="text-decoration:none;color:inherit"><span class="logo"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></span></a><div class="links"><a href="#types">열 가지 성향</a><a href="#waiting">가족을 기다리는 아이들</a><a href="#lost">집을 찾는 아이들</a><a href="#events">반려 행사</a><a href="#newyear" data-nav="newyear">2027 신년운세</a><a href="#saju">궁합 보기</a></div></nav>
 <div class="copy">
 <h1>생일 몰라도<br>괜찮아요.</h1>
 <p>우리 가족이 된 날이 이 아이의 사주가 됩니다.<br>입양일 하나로 성향부터 나와의 궁합까지.</p>
@@ -269,6 +269,7 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <h2>우리 아이를<br>소개해 주세요.</h2>
 <form id="f" novalidate>
 <div class="vsban" id="vsban" hidden></div>
+<p class="note" id="nynote" hidden style="font-weight:700">2027 신년운세를 보려면 아이 정보를 넣어 주세요. 결과가 나오면 신년운세 부분으로 바로 이동해요.</p>
 <div class="f"><label for="name">이름</label><input type="text" id="name" maxlength="12" autocomplete="off" placeholder="예: 나비"></div>
 <div class="f"><span class="lab">종류</span><div class="pills" role="radiogroup" aria-label="종류">
 <label class="pill"><input type="radio" name="kind" value="dog" checked><span>강아지</span></label>
@@ -698,7 +699,7 @@ function render(name, kind, a, b, o, tm, tb) {
   renderColor(nm, pet, kind);
   renderExtra(nm, pet, kind, el);
   drawCard(); drawCard2();
-  $('#result').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  ((location.hash === '#newyear' && !$('#nysec').hidden) ? $('#nysec') : $('#result')).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 
 const won = n => n.toLocaleString('ko-KR');
@@ -1008,8 +1009,10 @@ function route() {
   $('#result').hidden = sub || !resultShown;
   $('#waiting').hidden = h !== 'waiting'; $('#lost').hidden = h !== 'lost'; $('#events').hidden = h !== 'events'; if (h === 'events') renderEvents(); document.body.classList.toggle('sub', sub); topCheck();
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
-  logView(sub ? (h === 'waiting' ? '가족을 기다리는 아이들' : h === 'events' ? '반려 행사' : '집을 찾는 아이들') : '홈');
+  $('#nynote').hidden = h !== 'newyear';
+  logView(h === 'newyear' ? '2027 신년운세' : sub ? (h === 'waiting' ? '가족을 기다리는 아이들' : h === 'events' ? '반려 행사' : '집을 찾는 아이들') : '홈');
   if (sub) window.scrollTo(0, 0);
+  else if (h === 'newyear') $('#saju').scrollIntoView();
   else if (h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
   else window.scrollTo(0, 0);
 }
