@@ -713,7 +713,7 @@ function render(name, kind, a, b, o, tm, tb) {
   const sp = kind === 'cat' ? '고양이' : '강아지';
   $('#shoptitle').textContent = `${nm}에게 어울리는 물건`;
   const afHas = Object.keys(AF_LINKS).length > 0;
-  $('#adnote').textContent = afHas ? '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.' : '아래 쿠팡 링크는 상품 검색으로 연결되는 일반 링크예요.';
+  $('#adnote').textContent = afHas ? '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.' : '발도장이 직접 골라 본 추천이에요. 이 링크로 받는 대가는 없어요.';
   const adCard = `<a class="good adcard" data-w="추천 아이템" href="${AD_URL}" target="_blank" rel="noopener"><b>킁킁세제</b><span>${sp}와 함께 사는 집을 산뜻하게</span><u>상품 보러 가기 →</u></a>`;
   const goodCard = (title, desc, href, aff, item, ifr) => ifr ? `<div class="good ifrcard" data-item="${esc(item)}"><iframe src="${esc(ifr)}" width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="${esc(title)}"></iframe></div>` : `<a class="good" data-item="${esc(item)}" href="${href}" target="_blank" rel="${aff ? 'noopener sponsored' : 'noopener'}"><b>${esc(title)}</b><span>${esc(desc)}</span><u>상품 보러 가기 →</u></a>`;
   const cand = [0,1,2,3,4].filter(x => x !== ei), mn = Math.min(...cand.map(x => pet.counts[x])), sup = cand.find(x => pet.counts[x] === mn);
@@ -1152,7 +1152,8 @@ const starStr = s => '★'.repeat(s) + '☆'.repeat(5 - s);
 // ---- 상품 링크 설정: 쿠팡 파트너스 '간편 링크'로 만든 주소를 "검색어": "주소" 형태로 채우면 제휴 링크로 바뀌어요
 // 형식: '강아지 아이템이름': [ ['상품명(없으면 빈칸)', '링크'], ... ]  — 아이템당 최대 3개 권장
 const CAT_COLOR_ITEMS = ['목걸이','이름표','반다나','방석','담요'];
-const AF_LINKS = {
+const AF_ON = false; // true로 바꾸면 쿠팡 파트너스 링크·대가성 문구가 다시 켜져요
+const AF_ALL = {
   "강아지 노즈워크 장난감": [['', 'https://link.coupang.com/a/i8PMDAcYIm'], ['', 'https://link.coupang.com/a/i8PUhDFztk'], ['', 'https://link.coupang.com/a/i8PXv2PCMK']],
   "강아지 공 장난감": [['', 'https://link.coupang.com/a/i8TuSkmKQe'], ['', 'https://link.coupang.com/a/i8TvD6VBbo'], ['', 'https://link.coupang.com/a/i8TwvJLOmq']],
   "강아지 터그 장난감": [['', 'https://link.coupang.com/a/i8PYIpr6yG'], ['', 'https://link.coupang.com/a/i8PZ80Q4Rg'], ['', 'https://link.coupang.com/a/i8P0LkZeHk']],
@@ -1194,6 +1195,7 @@ const AF_LINKS = {
   "강아지 반다나 네이비": [['', 'https://link.coupang.com/a/i8Uo1DvYnk']],
   "강아지 옷 네이비": [['', 'https://link.coupang.com/a/i8UpIHFmMe']],
 };
+const AF_LINKS = AF_ON ? AF_ALL : {};
 const AD_URL = 'https://smartstore.naver.com/siume/products/13628467515';
 function renderExtra(nm, pet, kind, el) {
   const w = walkFor(pet, nm);
