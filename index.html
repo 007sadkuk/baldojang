@@ -153,6 +153,22 @@ input[type=file]{font:15px 'Pretendard',sans-serif;color:var(--sub)}
 #result .goods h4{grid-column:1/-1}
 @media(min-width:760px){#result .goods{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .topad{margin:0;padding:12px 20px;font-size:14px;font-weight:600;line-height:1.5;border-bottom:2px solid var(--red);background:var(--bg)}
+/* ---- 결과 화면: 카드뉴스 스타일 ---- */
+@media(max-width:600px){#topbar .wrap{flex-wrap:nowrap;min-height:52px;gap:12px}#topbar .logo{font-size:18px;flex:none}#topbar .links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;gap:16px;min-width:0}#topbar .links::-webkit-scrollbar{display:none}#topbar .links a{flex:none}}
+#result .sec>h3{font-size:clamp(30px,8.5vw,42px);line-height:1.18;font-weight:800;letter-spacing:-.04em}
+#result h3 em,#result .lead em{font-style:normal;color:var(--red)}
+#result .lead{font-size:clamp(28px,7.5vw,38px);font-weight:800;line-height:1.2;letter-spacing:-.04em;margin:10px 0 2px}
+#result .sw b{font-size:16px;font-weight:800}
+#result .goods{grid-template-columns:1fr;gap:0;counter-reset:gi}
+#result .goods h4{font-size:clamp(20px,5.4vw,24px);font-weight:800;line-height:1.3;margin:26px 0 4px;counter-set:gi 0}
+#result .goods h4:first-child{margin-top:4px}
+#result .goods .good:not(.adcard):not(.ifrcard){background:none;border-radius:0;border-top:1px solid var(--line);padding:18px 0;grid-template-columns:40px 1fr;column-gap:10px;row-gap:4px;counter-increment:gi;align-items:center}
+#result .goods .good:not(.adcard):not(.ifrcard)::before{content:counter(gi);grid-row:1/4;font-size:32px;font-weight:800;color:var(--red);line-height:1}
+#result .goods .good:not(.adcard):not(.ifrcard) b{font-size:clamp(19px,5vw,22px);font-weight:800;grid-column:2}
+#result .goods .good:not(.adcard):not(.ifrcard) span{font-size:15px;grid-column:2}
+#result .goods .good:not(.adcard):not(.ifrcard) u{grid-column:2;font-size:14px}
+#result .goods .adcard{margin-top:22px;padding:20px}
+
 #result .goods .ifrcard{padding:8px;display:flex;justify-content:center;align-items:center;background:#fff}.ifrcard iframe{border:0;max-width:100%}
 .sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.sw{display:grid;gap:8px}.sw i{display:block;aspect-ratio:1;border-radius:10px;border:1px solid rgba(128,128,128,.25)}.sw b{font-size:14px;font-weight:700}.sw small{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
@@ -652,6 +668,7 @@ function setupResult(kind) {
   $('#nyslot').hidden = !ny;
   if (ny) $('#nyslot .wrap').appendChild(nys); else NY_HOME.after(nys);
   document.querySelectorAll('#result .sec').forEach(x => x.classList.remove('col')); // 처음부터 모두 펼침
+  document.querySelectorAll('#result .sec>h3').forEach(h => { if (h.id === 'walktitle' || h.id === 'nytitle' || h.querySelector('em,span')) return; h.innerHTML = h.innerHTML.replace(/(\S+)\s*$/, '<em>$1</em>'); });
   // 상품 더 보기
   let prev = '', extra = 0;
   document.querySelectorAll('#goods a.good:not(.adcard)').forEach(a => { const b = a.dataset.item.split(/ #| · /)[0]; if (b === prev) { a.hidden = true; extra++; } prev = b; });
@@ -708,7 +725,7 @@ function render(name, kind, a, b, o, tm, tb) {
   }
   $('#fbmsg').textContent = '';
   const sp = kind === 'cat' ? '고양이' : '강아지';
-  $('#shoptitle').textContent = `${nm}에게 어울리는 물건`;
+  $('#shoptitle').innerHTML = `${esc(nm)}에게 어울리는 <em>물건</em>`;
   const afHas = Object.keys(AF_LINKS).length > 0;
   $('#adnote').textContent = afHas ? '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.' : '발도장이 직접 골라 본 추천이에요. 이 링크로 받는 대가는 없어요.';
   const adCard = `<a class="good adcard" data-w="추천 아이템" href="${AD_URL}" target="_blank" rel="noopener"><b>킁킁세제</b><span>${sp}와 함께 사는 집을 산뜻하게</span><u>상품 보러 가기 →</u></a>`;
@@ -790,18 +807,16 @@ function renderColor(name, pet, kind) {
   const sup = cand.find(i => pet.counts[i] === mn), S = PAL[sup], sp = kind === 'cat' ? '고양이' : '강아지';
   const lum = h => { const n = parseInt(h.slice(1),16); return (n>>16)*.299 + ((n>>8)&255)*.587 + (n&255)*.114; };
   const soft = p => p.sw.slice().sort((x,y) => lum(y[1]) - lum(x[1]))[me === 4 ? 2 : 0][0];
-  const sws = p => `<div class="sws">${p.sw.map(s => `<div class="sw"><i style="background:${s[1]}"></i><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}</div>`;
+  const sws = p => `<div class="sws">${p.sw.map(s => `<div class="sw"><i style="background:${s[1]}"></i><b>${s[0]}</b></div>`).join('')}</div>`;
   const chip = (w, item) => { const q = sp + ' ' + item + ' ' + w, af = AF_LINKS[q], href = af && af.length ? af[0][1] : shop(w, item); return `<a class="cchip clink" data-item="${esc(q)}" href="${href}" target="_blank" rel="${af && af.length ? 'noopener sponsored' : 'noopener'}">${esc(w)} ${esc(item)} →</a>`; };
   const lnk = (w, item) => { const q = sp + ' ' + item + ' ' + w, af = AF_LINKS[q], href = af && af.length ? af[0][1] : shop(w, item); return `<a class="good clink" data-item="${esc(q)}" style="padding:0;background:none" href="${href}" target="_blank" rel="${af && af.length ? 'noopener sponsored' : 'noopener'}"><u>${esc(w)} ${esc(item)} 보기 →</u></a>`; };
   const shop = (w, item) => `https://www.coupang.com/np/search?q=${encodeURIComponent(sp + ' ' + item + ' ' + w)}`;
-  $('#pcbody').innerHTML = `<p><b>${esc(name)}의 컬러는 ${P.name}.</b> 일간 ${SAJU.STEMS[pet.dayStem]}의 ${EL[me].ko}(${EL[me].han}) 기운을 담은, ${P.mood} 색이에요. 가장 잘 어울리는 메인 컬러예요. 기운을 더 북돋아 줘요.</p>${sws(P)}
-<div class="cchips"><span>북돋는 아이템</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(P.word, i)).join('')}</div>
-<p><b>채워주는 컬러는 ${S.name}.</b> ${esc(name)}에게 ${pet.counts[sup] === 0 ? '없는' : '적은'} ${EL[sup].ko}(${EL[sup].han}) 기운의 색이에요. 소품 하나로 포인트를 주면 기운의 균형을 맞춰 줘요.</p>${sws(S)}
-<div class="cchips"><span>채워주는 아이템</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => chip(S.word, i)).join('')}</div>
+  $('#pcbody').innerHTML = `<p class="lead">메인 컬러는<br><em>${P.name}</em></p><p>일간 ${SAJU.STEMS[pet.dayStem]}의 ${EL[me].ko}(${EL[me].han}) 기운을 담은, ${P.mood} 색이에요. 기운을 더 북돋아 줘요.</p>${sws(P)}
+<p class="lead">채워주는 컬러는<br><em>${S.name}</em></p><p>${esc(name)}에게 ${pet.counts[sup] === 0 ? '없는' : '적은'} ${EL[sup].ko}(${EL[sup].han}) 기운의 색이에요. 소품 하나로 포인트를 주면 균형이 맞아요.</p>${sws(S)}
 <div class="use">
-<div class="box"><h4>${kind === 'cat' ? '목걸이·이름표' : '목줄·하네스'}</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p><div class="cchips">${(kind === 'cat' ? ['목걸이','이름표'] : ['하네스','목줄']).map(i => chip(P.word, i)).join('')}</div></div>
+<div class="box"><h4>${kind === 'cat' ? '목걸이·이름표' : '목줄·하네스'}</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p><div class="cchips">${(kind === 'cat' ? ['목걸이','이름표'] : ['하네스','목줄','이름표']).map(i => chip(P.word, i)).join('')}</div></div>
 <div class="box"><h4>${kind === 'cat' ? '스카프·반다나' : '옷·반다나'}</h4><p style="font-size:15px;line-height:1.6">채워주는 컬러 ${S.sw[1][0]}를 포인트로. 부족한 기운을 입혀 주세요.</p><div class="cchips">${(kind === 'cat' ? ['반다나'] : ['옷','반다나']).map(i => chip(S.word, i)).join('')}</div></div>
-<div class="box"><h4>방석·담요</h4><p style="font-size:15px;line-height:1.6">쉬는 자리는 ${soft(P)} 계열로 차분하고 편안하게.</p></div>
+<div class="box"><h4>방석·담요</h4><p style="font-size:15px;line-height:1.6">쉬는 자리는 ${soft(P)} 계열로 차분하고 편안하게.</p>${kind === 'cat' ? `<div class="cchips">${['방석','담요'].map(i => chip(P.word, i)).join('')}</div>` : ''}</div>
 <div class="box"><h4>프로필 사진 배경</h4><p style="font-size:15px;line-height:1.6">${P.sw[1][0]} 벽이나 천 앞에서 찍으면 화보 느낌이 나요.</p>${lnk(P.word,'촬영 배경 천')}</div>
 </div>
 <p><b>행운의 산책</b><br>${esc(name)}의 기운을 채우는 방향은 <b>${S.dir}</b>, 시간대는 <b>${S.time}</b>이에요. 가끔 이 방향, 이 시간에 산책해 보세요.</p>
