@@ -1119,7 +1119,7 @@ function mqStart() { if (MQS.i >= MQ_Q[MQS.kind].length) MQS.i = -1; if (MQS.i =
 function mqRender() {
   const box = $('#mq'); if (!box) return;
   if (MQS.i === -1) {
-    box.innerHTML = `<div class="name"><b style="display:block;margin-bottom:8px">우리 아이 이름 <span style="font-weight:400;color:var(--sub)">(선택)</span></b><input type="text" id="mqname" maxlength="12" autocomplete="off" placeholder="예: 까몽이" value="${esc(MQS.name)}"></div>
+    box.innerHTML = `<div class="name"><b style="display:block;margin-bottom:8px">우리 아이 이름 <span style="font-weight:400;color:var(--sub)">(선택)</span></b><input type="text" id="mqname" maxlength="12" autocomplete="off" placeholder="예: 콩이" value="${esc(MQS.name)}"></div>
 <div class="pills" role="radiogroup" aria-label="종류"><label class="pill"><input type="radio" name="mk" value="dog" ${MQS.kind === 'dog' ? 'checked' : ''}><span>강아지</span></label><label class="pill"><input type="radio" name="mk" value="cat" ${MQS.kind === 'cat' ? 'checked' : ''}><span>고양이</span></label></div>
 <div class="row"><button class="btn btn-r" type="button" id="mqgo">시작하기 →</button></div>`;
     $('#mqgo').addEventListener('click', () => { MQS.name = $('#mqname').value.trim(); MQS.kind = document.querySelector('input[name=mk]:checked').value; MQS.i = 0; MQS.ans = []; logEvent({ t: 'view', page: '멍냥성격 시작 · ' + (MQS.kind === 'cat' ? '고양이' : '강아지'), ref: '사이트 안 이동', device: DEVICE }); mqRender(); });
