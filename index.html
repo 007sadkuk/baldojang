@@ -153,6 +153,13 @@ input[type=file]{font:15px 'Pretendard',sans-serif;color:var(--sub)}
 #result .goods h4{grid-column:1/-1}
 @media(min-width:760px){#result .goods{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .topad{margin:0;padding:12px 20px;font-size:14px;font-weight:600;line-height:1.5;border-bottom:2px solid var(--red);background:var(--bg)}
+.mq{display:grid;gap:18px;max-width:640px}.mq .qn{font-weight:800;color:var(--red);font-size:15px;letter-spacing:.06em}.mq .qt{font-size:clamp(26px,6.6vw,36px);font-weight:800;line-height:1.25;letter-spacing:-.04em;margin:0}
+.mq .bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.mq .bar i{display:block;height:100%;background:var(--red)}
+.mq .opts{display:grid;gap:12px}.mq .opt{display:block;width:100%;text-align:left;padding:20px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 19px/1.4 'Pretendard',sans-serif;letter-spacing:-.03em;cursor:pointer}.mq .opt:active{background:var(--ink);color:var(--bg)}
+.mq .back{justify-self:start;border:0;background:none;color:var(--sub);font:600 15px 'Pretendard',sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
+.mq .code{font-weight:800;letter-spacing:.2em;color:var(--sub);font-size:15px}.mq .big{font-size:clamp(40px,11vw,60px);font-weight:800;line-height:1.1;letter-spacing:-.05em;margin:0}.mq .big em{font-style:normal;color:var(--red)}
+.mq .rbox{display:grid;gap:10px;border-top:2px solid var(--line);padding-top:16px}.mq .rbox b{font-size:17px}.mq .rbox p{margin:0;font-size:18px;line-height:1.7}
+.mq .row{display:flex;gap:10px;flex-wrap:wrap}.mq .name input{width:100%;min-height:54px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);font:600 18px 'Pretendard',sans-serif;background:var(--bg);color:var(--ink)}
 /* ---- 결과 화면: 카드뉴스 스타일 ---- */
 @media(max-width:600px){#topbar .wrap{flex-wrap:nowrap;min-height:52px;gap:12px}#topbar .logo{font-size:18px;flex:none}#topbar .links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;gap:16px;min-width:0}#topbar .links::-webkit-scrollbar{display:none}#topbar .links a{flex:none}}
 #result .sec>h3{font-size:clamp(30px,8.5vw,42px);line-height:1.18;font-weight:800;letter-spacing:-.04em}
@@ -233,15 +240,15 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 </style>
 </head>
 <body>
-<header class="topbar" id="topbar" hidden><div class="wrap"><a class="logo" href="#"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></a><nav class="links" aria-label="메뉴"><a href="#waiting" data-nav="waiting">가족을 기다리는 아이들</a><a href="#lost" data-nav="lost">집을 찾는 아이들</a><a href="#events" data-nav="events">반려 행사</a><a href="#newyear" data-nav="newyear">2027 신년운세 (오픈 예정)</a><a href="#types">열 가지 성향</a><a href="#saju">사주 보기</a></nav></div></header>
+<header class="topbar" id="topbar" hidden><div class="wrap"><a class="logo" href="#"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></a><nav class="links" aria-label="메뉴"><a href="#waiting" data-nav="waiting">가족을 기다리는 아이들</a><a href="#lost" data-nav="lost">집을 찾는 아이들</a><a href="#events" data-nav="events">반려 행사</a><a href="#mbti" data-nav="mbti">멍냥성격</a><a href="#newyear" data-nav="newyear">2027 신년운세 (오픈 예정)</a><a href="#types">열 가지 성향</a><a href="#saju">사주 보기</a></nav></div></header>
 <section class="hero">
 <img src="dog.jpg" alt="녹색 배경지 앞에 앉아 있는 강아지">
 <div class="wrap">
-<nav><a href="#" style="text-decoration:none;color:inherit"><span class="logo"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></span></a><div class="links"><a href="#types">열 가지 성향</a><a href="#waiting">가족을 기다리는 아이들</a><a href="#lost">집을 찾는 아이들</a><a href="#events">반려 행사</a><a href="#newyear" data-nav="newyear">2027 신년운세 (오픈 예정)</a><a href="#saju">궁합 보기</a></div></nav>
+<nav><a href="#" style="text-decoration:none;color:inherit"><span class="logo"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></span></a><div class="links"><a href="#types">열 가지 성향</a><a href="#waiting">가족을 기다리는 아이들</a><a href="#lost">집을 찾는 아이들</a><a href="#events">반려 행사</a><a href="#mbti" data-nav="mbti">멍냥성격</a><a href="#newyear" data-nav="newyear">2027 신년운세 (오픈 예정)</a><a href="#saju">궁합 보기</a></div></nav>
 <div class="copy">
 <h1>생일 몰라도<br>괜찮아요.</h1>
 <p>우리 가족이 된 날이 이 아이의 사주가 됩니다.<br>입양일 하나로 성향부터 나와의 궁합까지.</p>
-<div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap;align-self:flex-start"><a class="btn btn-w" href="#saju">우리 아이 사주 보기 →</a><span class="btn btn-w" aria-disabled="true" style="opacity:.6;cursor:default">2027 신년운세 · 오픈 예정</span></div>
+<div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap;align-self:flex-start"><a class="btn btn-w" href="#saju">우리 아이 사주 보기 →</a><a class="btn btn-w" href="#mbti">멍냥성격 테스트 →</a><span class="btn btn-w" aria-disabled="true" style="opacity:.6;cursor:default">2027 신년운세 · 오픈 예정</span></div>
 </div>
 </div>
 </section>
@@ -295,6 +302,12 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <div class="head"><h2>반려 행사<br>달력.</h2><p style="color:var(--sub);max-width:440px">다가오는 반려동물 박람회와 행사를 모았어요. 일정과 입장 조건은 바뀔 수 있으니 가기 전에 공식 안내를 꼭 확인해 주세요.</p></div>
 <div class="agrid" id="egrid"></div>
 <p class="note" id="einfo" style="color:var(--sub);margin-top:24px"></p>
+</div></section>
+
+<section class="adopt" id="mbti" hidden style="background:var(--bg)"><div class="wrap">
+<div class="head"><h2>멍냥성격<br>테스트.</h2><p style="color:var(--sub);max-width:440px">강아지 고양이 MBTI · 12문항 · 1분이면 끝나요. 우리 아이를 떠올리며 골라 주세요.</p></div>
+<div id="mq" class="mq"></div>
+<p class="note" style="color:var(--sub);margin-top:24px">재미로 보는 테스트예요. 공식 MBTI 검사와는 관계가 없어요.</p>
 </div></section>
 
 <section class="formband" id="saju"><div class="wrap">
@@ -1050,16 +1063,105 @@ function renderEvents() {
   }).join('') || '<p style="color:var(--sub)">곧 새 일정이 올라와요.</p>';
   $('#einfo').textContent = `${EVENTS_CHECKED} 기준으로 확인한 일정이에요. 2027년 일정은 주최 측이 공개하면 추가할게요.`;
 }
-// ---- 화면 전환: 홈 / 가족을 기다리는 아이들 / 집을 찾는 아이들 / 반려 행사
+// ---- 멍냥성격 테스트 (강아지 고양이 MBTI) — 문항·유형 문구는 이 블록에서만 고치면 돼요
+const MQ_AX = ['EI', 'SN', 'TF', 'JP'];
+const MQ_Q = {
+  dog: [
+    ['EI', '낯선 손님이 오면?', '꼬리부터 흔들며 달려가요', '멀찍이서 한참 살펴봐요'],
+    ['EI', '다른 강아지를 만나면?', '먼저 다가가 인사해요', '거리를 두거나 보호자 뒤로 가요'],
+    ['EI', '혼자 있는 시간엔?', '금방 심심해하고 찾아요', '혼자서도 잘 놀고 쉬어요'],
+    ['SN', '산책 코스는?', '늘 가던 길이 제일 좋아요', '새로운 길이면 더 신나요'],
+    ['SN', '새 장난감을 주면?', '익숙한 장난감만 계속 가져와요', '새 장난감부터 킁킁 탐색해요'],
+    ['SN', '처음 보는 물건(상자, 청소기)을 보면?', '경계하며 피해 가요', '다가가서 킁킁 확인해요'],
+    ['TF', '보호자 기분이 안 좋아 보이면?', '평소처럼 자기 할 일을 해요', '옆에 와서 가만히 붙어 있어요'],
+    ['TF', '혼났을 때는?', '금방 잊고 다시 놀아요', '한참 시무룩해해요'],
+    ['TF', '쓰다듬어 달라고 할 때는?', '자기가 원할 때만 와요', '틈만 나면 몸을 기대요'],
+    ['JP', '밥·산책 시간이 되면?', '시간 맞춰 와서 재촉해요', '언제든 괜찮아 보여요'],
+    ['JP', '"기다려" 하고 간식을 주면?', '잘 기다리는 편이에요', '못 참고 먼저 달려들어요'],
+    ['JP', '집 안에서 쉬는 자리는?', '늘 정해진 자리가 있어요', '그때그때 아무 데나 누워요']
+  ],
+  cat: [
+    ['EI', '낯선 손님이 오면?', '슬쩍 나와서 구경해요', '침대 밑으로 숨어요'],
+    ['EI', '보호자가 집에 돌아오면?', '현관까지 마중 나와요', '알아서 올 때까지 기다려요'],
+    ['EI', '혼자 있는 시간엔?', '따라다니며 같이 있고 싶어 해요', '창가에서 혼자 잘 지내요'],
+    ['SN', '잠자리와 놀이 자리는?', '늘 같은 자리를 써요', '새 자리를 계속 찾아다녀요'],
+    ['SN', '새 박스나 장난감이 생기면?', '익숙한 것만 계속 써요', '바로 들어가 보고 탐색해요'],
+    ['SN', '창밖이나 낯선 소리에는?', '놀라서 숨어요', '확인하러 가요'],
+    ['TF', '보호자 기분이 안 좋아 보이면?', '별 반응 없이 그루밍해요', '옆에 와서 골골송을 불러요'],
+    ['TF', '안아 올리면?', '금방 내려 달라고 해요', '가만히 안겨 있어요'],
+    ['TF', '이름을 부르면?', '못 들은 척해요', '대답하며 다가와요'],
+    ['JP', '밥 시간이 되면?', '시간 맞춰 와서 재촉해요', '아무 때나 괜찮아 보여요'],
+    ['JP', '낚싯대 놀이를 하면?', '집중해서 차분히 사냥해요', '갑자기 우다다 뛰어요'],
+    ['JP', '하루 루틴은?', '늘 비슷한 순서로 움직여요', '그때그때 기분대로 움직여요']
+  ]
+};
+const MQ_T = {
+  ESTJ: ['우리집 반장', '집안 규칙을 스스로 만드는 반장님이에요. 밥 시간, 쉬는 자리까지 정해진 대로 되어야 마음이 편해요.', '시간과 약속을 지켜 주세요. 루틴을 지키는 게 최고의 칭찬이에요.'],
+  ESTP: ['행동대장', '생각보다 몸이 먼저 나가는 행동파예요. 새로운 것도 사람도 일단 부딪혀 보고 판단해요.', '에너지를 쓸 놀이 시간을 넉넉히 주세요.'],
+  ESFJ: ['인싸 분위기 메이커', '누구와도 금방 친해지는 동네 인싸예요. 가족의 기분을 살피고 분위기를 띄우는 데 진심이에요.', '만나는 사람마다 인사할 기회를 주면 행복해해요.'],
+  ESFP: ['애교 폭격기', '사랑받는 게 제일 신나는 애교 폭격기예요. 보호자만 보면 온몸으로 반가워해요.', '반응을 크게 해 주세요. 칭찬이 연료예요.'],
+  ENTJ: ['집안의 CEO', '집안 돌아가는 판을 파악하고 이끄는 리더형이에요. 하고 싶은 건 분명하게 요구해요.', '선택지를 주고 고르게 해 주세요. 존중받는다고 느껴요.'],
+  ENTP: ['장난기 천재', '호기심과 꾀가 넘치는 장난기 천재예요. 하지 말라는 것일수록 더 궁금해해요.', '퍼즐 장난감이나 노즈워크처럼 머리 쓰는 놀이가 잘 맞아요.'],
+  ENFJ: ['눈치 9단 해결사', '가족의 기분을 가장 먼저 알아채는 눈치 9단이에요. 누가 힘들어 보이면 옆을 지켜요.', '고마움을 자주 표현해 주세요. 돌보는 게 보람이에요.'],
+  ENFP: ['사고뭉치 탐험가', '하고 싶은 게 너무 많은 사고뭉치 탐험가예요. 사람도 장소도 새로 만나면 신나요.', '가끔 새로운 곳에 데려가 주세요. 매일이 모험이에요.'],
+  ISTJ: ['모범생 루틴러', '정해진 대로 해야 마음이 편한 모범생이에요. 변화보다 익숙함에서 안정을 찾아요.', '환경을 바꿀 땐 천천히, 미리 알려 주세요.'],
+  ISTP: ['쿨한 독립파', '혼자서도 척척 잘 지내는 쿨한 독립파예요. 필요할 때만 다가오는 반전 매력이 있어요.', '혼자 있는 시간을 존중해 주세요. 먼저 다가오면 그때 안아 주세요.'],
+  ISFJ: ['껌딱지 수호자', '보호자 곁이 가장 안전한 껌딱지예요. 조용히 옆을 지키며 가족을 지켜요.', '함께하는 조용한 시간을 자주 가져 주세요.'],
+  ISFP: ['햇살 낭만가', '햇살 한 줌에도 행복한 느긋한 낭만가예요. 자기만의 속도로 세상을 즐겨요.', '재촉하지 말고 천천히 맞춰 주세요.'],
+  INTJ: ['조용한 전략가', '말없이 지켜보며 계산하는 전략가예요. 한 번 믿으면 오래가요.', '새로운 것은 멀리서 보게 해 주세요. 스스로 다가와요.'],
+  INTP: ['멍때림 철학자', '창밖을 보며 깊은 생각에 잠기는 철학자예요. 엉뚱한 곳에 꽂혀 혼자 잘 놀아요.', '혼자만의 탐구 시간을 존중해 주세요.'],
+  INFJ: ['속마음 읽는 현자', '말 없이도 보호자의 속마음을 읽는 현자예요. 낯선 사람에겐 조심스럽지만 마음을 열면 깊어요.', '차분한 목소리로 말을 걸어 주세요.'],
+  INFP: ['몽글몽글 몽상가', '마음이 여리고 몽글몽글한 몽상가예요. 사랑받고 있다는 확신이 필요해요.', '혼내기보다 칭찬 위주로 대해 주세요. 마음의 상처가 오래가요.']
+};
+const mqCode = (kind, ans) => MQ_AX.map(ax => { const qs = MQ_Q[kind].map((q, i) => [q, i]).filter(([q]) => q[0] === ax); const a = qs.filter(([q, i]) => ans[i] === 0).length; return a * 2 > qs.length ? ax[0] : ax[1]; }).join('');
+let MQS = { kind: 'dog', name: '', i: -1, ans: [] };
+function mqStart() { if (MQS.i >= MQ_Q[MQS.kind].length) MQS.i = -1; if (MQS.i === -1) MQS.ans = []; mqRender(); }
+function mqRender() {
+  const box = $('#mq'); if (!box) return;
+  if (MQS.i === -1) {
+    box.innerHTML = `<div class="name"><b style="display:block;margin-bottom:8px">우리 아이 이름 <span style="font-weight:400;color:var(--sub)">(선택)</span></b><input type="text" id="mqname" maxlength="12" autocomplete="off" placeholder="예: 까몽이" value="${esc(MQS.name)}"></div>
+<div class="pills" role="radiogroup" aria-label="종류"><label class="pill"><input type="radio" name="mk" value="dog" ${MQS.kind === 'dog' ? 'checked' : ''}><span>강아지</span></label><label class="pill"><input type="radio" name="mk" value="cat" ${MQS.kind === 'cat' ? 'checked' : ''}><span>고양이</span></label></div>
+<div class="row"><button class="btn btn-r" type="button" id="mqgo">시작하기 →</button></div>`;
+    $('#mqgo').addEventListener('click', () => { MQS.name = $('#mqname').value.trim(); MQS.kind = document.querySelector('input[name=mk]:checked').value; MQS.i = 0; MQS.ans = []; logEvent({ t: 'view', page: '멍냥성격 시작 · ' + (MQS.kind === 'cat' ? '고양이' : '강아지'), ref: '사이트 안 이동', device: DEVICE }); mqRender(); });
+    return;
+  }
+  const qs = MQ_Q[MQS.kind];
+  if (MQS.i < qs.length) {
+    const q = qs[MQS.i];
+    box.innerHTML = `<div class="bar"><i style="width:${Math.round(MQS.i / qs.length * 100)}%"></i></div><div class="qn">${MQS.i + 1} / ${qs.length}</div><h3 class="qt">${esc(q[1])}</h3>
+<div class="opts"><button class="opt" type="button" data-a="0">${esc(q[2])}</button><button class="opt" type="button" data-a="1">${esc(q[3])}</button></div>
+${MQS.i > 0 ? '<button class="back" type="button" id="mqback">← 이전 질문</button>' : ''}`;
+    box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => { MQS.ans[MQS.i] = +b.dataset.a; MQS.i++; if (MQS.i >= qs.length) { const c = mqCode(MQS.kind, MQS.ans); logEvent({ t: 'view', page: `멍냥성격 완료 · ${MQS.kind === 'cat' ? '고양이' : '강아지'} ${c}`, ref: '사이트 안 이동', device: DEVICE }); } mqRender(); window.scrollTo({ top: Math.max(0, box.getBoundingClientRect().top + scrollY - 90) }); }));
+    const bk = $('#mqback'); if (bk) bk.addEventListener('click', () => { MQS.i--; mqRender(); });
+    return;
+  }
+  const code = mqCode(MQS.kind, MQS.ans), T = MQ_T[code], nm = MQS.name || (MQS.kind === 'cat' ? '우리 고양이' : '우리 강아지'), sp = MQS.kind === 'cat' ? '고양이' : '강아지';
+  const words = T[0].split(' '), last = words.pop();
+  box.innerHTML = `<div class="code">${code} · ${sp}</div><p class="big">${esc(nm)}${jo(nm, '은', '는')}<br>${words.length ? esc(words.join(' ')) + ' ' : ''}<em>${esc(last)}</em></p>
+<div class="rbox"><b>이런 아이예요</b><p>${esc(T[1])}</p></div>
+<div class="rbox"><b>함께 잘 지내는 법</b><p>${esc(T[2])}</p></div>
+<div class="row"><button class="btn btn-r" type="button" id="mqshare">테스트 공유하기</button><button class="btn btn-o" type="button" id="mqagain">다시 하기</button></div>
+<p class="note" id="mqmsg" style="color:var(--sub)"></p>
+<div class="rbox"><b>사주도 볼까요?</b><p>가족이 된 날만 넣으면 ${esc(nm)}의 사주 성향이 나와요.</p><div class="row"><a class="btn btn-o" href="#saju" id="mqsaju">가족이 된 날로 사주 보기 →</a></div></div>`;
+  $('#mqagain').addEventListener('click', () => { MQS.i = -1; MQS.ans = []; mqRender(); });
+  $('#mqsaju').addEventListener('click', () => { const r = document.querySelector(`#f input[name=kind][value=${MQS.kind}]`); if (r) r.checked = true; const n = $('#name'); if (n && !n.value && MQS.name) n.value = MQS.name; });
+  $('#mqshare').addEventListener('click', async () => {
+    const url = location.origin + location.pathname + '#mbti', text = `${nm}${jo(nm, '은', '는')} ${T[0]}! 🐾 우리 아이 멍냥성격 테스트 해보세요`, msg = $('#mqmsg');
+    logEvent({ t: 'view', page: '멍냥성격 공유', ref: '사이트 안 이동', device: DEVICE });
+    try { if (navigator.share) { await navigator.share({ title: '멍냥성격 테스트', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); msg.textContent = '문구와 링크를 복사했어요.'; } catch (e) { msg.textContent = `이 주소를 복사해 주세요: ${url}`; }
+  });
+}
+// ---- 화면 전환: 홈 / 가족을 기다리는 아이들 / 집을 찾는 아이들 / 반려 행사 / 멍냥성격
 var resultShown = false;
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), sub = h === 'waiting' || h === 'lost' || h === 'events';
-  document.querySelectorAll('body > section:not(#waiting):not(#lost):not(#events)').forEach(e => { e.hidden = sub || e.dataset.off === '1'; });
+  const h = decodeURIComponent(location.hash.slice(1)), sub = h === 'waiting' || h === 'lost' || h === 'events' || h === 'mbti';
+  document.querySelectorAll('body > section:not(#waiting):not(#lost):not(#events):not(#mbti)').forEach(e => { e.hidden = sub || e.dataset.off === '1'; });
   $('#result').hidden = sub || !resultShown;
-  $('#waiting').hidden = h !== 'waiting'; $('#lost').hidden = h !== 'lost'; $('#events').hidden = h !== 'events'; if (h === 'events') renderEvents(); document.body.classList.toggle('sub', sub); topCheck();
+  $('#waiting').hidden = h !== 'waiting'; $('#lost').hidden = h !== 'lost'; $('#events').hidden = h !== 'events'; $('#mbti').hidden = h !== 'mbti'; if (h === 'events') renderEvents(); if (h === 'mbti') mqStart(); document.body.classList.toggle('sub', sub); topCheck();
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
   $('#nynote').hidden = h !== 'newyear';
-  logView(h === 'newyear' ? '2027 신년운세' : sub ? (h === 'waiting' ? '가족을 기다리는 아이들' : h === 'events' ? '반려 행사' : '집을 찾는 아이들') : '홈');
+  logView(h === 'newyear' ? '2027 신년운세' : sub ? (h === 'waiting' ? '가족을 기다리는 아이들' : h === 'events' ? '반려 행사' : h === 'mbti' ? '멍냥성격' : '집을 찾는 아이들') : '홈');
   if (sub) window.scrollTo(0, 0);
   else if (h === 'newyear') $('#saju').scrollIntoView();
   else if (h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
