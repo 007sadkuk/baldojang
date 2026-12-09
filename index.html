@@ -157,7 +157,7 @@ input[type=file]{font:15px 'Pretendard',sans-serif;color:var(--sub)}
 .mq .bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.mq .bar i{display:block;height:100%;background:var(--red)}
 .mq .opts{display:grid;gap:12px}.mq .opt{display:block;width:100%;text-align:left;padding:20px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 19px/1.4 'Pretendard',sans-serif;letter-spacing:-.03em;cursor:pointer}.mq .opt:active{background:var(--ink);color:var(--bg)}
 .mq .back{justify-self:start;border:0;background:none;color:var(--sub);font:600 15px 'Pretendard',sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
-.mq .code{font-weight:800;letter-spacing:.2em;color:var(--sub);font-size:15px}.mq .big{font-size:clamp(40px,11vw,60px);font-weight:800;line-height:1.1;letter-spacing:-.05em;margin:0}.mq .big em{font-style:normal;color:var(--red)}
+.mq .code{font-weight:800;letter-spacing:.2em;color:var(--sub);font-size:15px}.mq .nick{font-size:20px;margin:6px 0 0;letter-spacing:-.03em}.mq .nick b{font-weight:800}.mq .big{font-size:clamp(64px,22vw,96px);font-weight:800;line-height:1.1;letter-spacing:-.05em;margin:0}.mq .big em{font-style:normal;color:var(--red)}
 .mq .rbox{display:grid;gap:10px;border-top:2px solid var(--line);padding-top:16px}.mq .rbox b{font-size:17px}.mq .rbox p{margin:0;font-size:18px;line-height:1.7}
 .mq .row{display:flex;gap:10px;flex-wrap:wrap}.mq .name input{width:100%;min-height:54px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);font:600 18px 'Pretendard',sans-serif;background:var(--bg);color:var(--ink)}
 /* ---- 결과 화면: 카드뉴스 스타일 ---- */
@@ -1137,7 +1137,7 @@ ${MQS.i > 0 ? '<button class="back" type="button" id="mqback">← 이전 질문<
   }
   const code = mqCode(MQS.kind, MQS.ans), T = MQ_T[code], nm = MQS.name || (MQS.kind === 'cat' ? '우리 고양이' : '우리 강아지'), sp = MQS.kind === 'cat' ? '고양이' : '강아지';
   const words = T[0].split(' '), last = words.pop();
-  box.innerHTML = `<div class="code">${code} · ${sp}</div><p class="big">${esc(nm)}${jo(nm, '은', '는')}<br>${words.length ? esc(words.join(' ')) + ' ' : ''}<em>${esc(last)}</em></p>
+  box.innerHTML = `<div class="code">${esc(nm)}의 멍냥성격 · ${sp}</div><p class="big"><em>${code}</em></p><p class="nick">${esc(nm)}${jo(nm, '은', '는')} <b>${esc(T[0])}</b></p>
 <div class="rbox"><b>이런 아이예요</b><p>${esc(T[1])}</p></div>
 <div class="rbox"><b>함께 잘 지내는 법</b><p>${esc(T[2])}</p></div>
 <div class="row"><button class="btn btn-r" type="button" id="mqshare">테스트 공유하기</button><button class="btn btn-o" type="button" id="mqagain">다시 하기</button></div>
@@ -1146,7 +1146,7 @@ ${MQS.i > 0 ? '<button class="back" type="button" id="mqback">← 이전 질문<
   $('#mqagain').addEventListener('click', () => { MQS.i = -1; MQS.ans = []; mqRender(); });
   $('#mqsaju').addEventListener('click', () => { const r = document.querySelector(`#f input[name=kind][value=${MQS.kind}]`); if (r) r.checked = true; const n = $('#name'); if (n && !n.value && MQS.name) n.value = MQS.name; });
   $('#mqshare').addEventListener('click', async () => {
-    const url = location.origin + location.pathname + '#mbti', text = `${nm}${jo(nm, '은', '는')} ${T[0]}! 🐾 우리 아이 멍냥성격 테스트 해보세요`, msg = $('#mqmsg');
+    const url = location.origin + location.pathname + '#mbti', text = `${nm}${jo(nm, '은', '는')} ${code}, ${T[0]}! 🐾 우리 아이 멍냥성격 테스트 해보세요`, msg = $('#mqmsg');
     logEvent({ t: 'view', page: '멍냥성격 공유', ref: '사이트 안 이동', device: DEVICE });
     try { if (navigator.share) { await navigator.share({ title: '멍냥성격 테스트', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(`${text}\n${url}`); msg.textContent = '문구와 링크를 복사했어요.'; } catch (e) { msg.textContent = `이 주소를 복사해 주세요: ${url}`; }
