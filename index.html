@@ -829,7 +829,7 @@ function renderColor(name, pet, kind) {
 <div class="use">
 <div class="box"><h4>${kind === 'cat' ? '목걸이·이름표' : '목줄·하네스'}</h4><p style="font-size:15px;line-height:1.6">메인 컬러 ${P.sw[0][0]}로. 사진에도 ${esc(name)}의 분위기가 그대로 살아요.</p><div class="cchips">${(kind === 'cat' ? ['목걸이','이름표'] : ['하네스','목줄','이름표']).map(i => chip(P.word, i)).join('')}</div></div>
 <div class="box"><h4>${kind === 'cat' ? '스카프·반다나' : '옷·반다나'}</h4><p style="font-size:15px;line-height:1.6">채워주는 컬러 ${S.sw[1][0]}${jo(S.sw[1][0], '을', '를')} 포인트로. 부족한 기운을 입혀 주세요.</p><div class="cchips">${(kind === 'cat' ? ['반다나'] : ['옷','반다나']).map(i => chip(S.word, i)).join('')}</div></div>
-<div class="box"><h4>방석·담요</h4><p style="font-size:15px;line-height:1.6">쉬는 자리는 ${soft(P)} 계열로 차분하고 편안하게.</p>${kind === 'cat' ? `<div class="cchips">${['방석','담요'].map(i => chip(P.word, i)).join('')}</div>` : ''}</div>
+<div class="box"><h4>방석·담요</h4><p style="font-size:15px;line-height:1.6">쉬는 자리는 ${soft(P)} 계열로 차분하고 편안하게.</p>${(kind === 'cat' ? ['방석','담요'] : ['방석','담요'].filter(i => AF_LINKS[sp + ' ' + i + ' ' + P.word])).length ? `<div class="cchips">${(kind === 'cat' ? ['방석','담요'] : ['방석','담요'].filter(i => AF_LINKS[sp + ' ' + i + ' ' + P.word])).map(i => chip(P.word, i)).join('')}</div>` : ''}</div>
 <div class="box"><h4>프로필 사진 배경</h4><p style="font-size:15px;line-height:1.6">${P.sw[1][0]} 벽이나 천 앞에서 찍으면 화보 느낌이 나요.</p>${lnk(P.word,'촬영 배경 천')}</div>
 </div>
 <p><b>행운의 산책</b><br>${esc(name)}의 기운을 채우는 방향은 <b>${S.dir}</b>, 시간대는 <b>${S.time}</b>이에요. 가끔 이 방향, 이 시간에 산책해 보세요.</p>
@@ -1281,6 +1281,11 @@ const AF_ALL = {
   "강아지 창문 해먹": [['', 'https://link.coupang.com/a/i8REkuAkBE'], ['', 'https://link.coupang.com/a/i8REU8s44G'], ['', 'https://link.coupang.com/a/i8RFNMg2V2']],
   "강아지 낚싯대 장난감": [['', 'https://link.coupang.com/a/i8Ttbw2BSC'], ['', 'https://link.coupang.com/a/i8TtTcmB6O']],
   "고양이 노즈워크 장난감": [['', 'https://link.coupang.com/a/i8Tx2Efpgy'], ['', 'https://link.coupang.com/a/i8Ty27uDKe'], ['', 'https://link.coupang.com/a/i8TAnwMiEm']],
+  "강아지 방석 초록": [['', 'https://link.coupang.com/a/jmdZKFfy6m']],
+  "강아지 방석 레드": [['', 'https://link.coupang.com/a/jmd1fooI5A']],
+  "강아지 방석 베이지": [['', 'https://link.coupang.com/a/jmd2UMmQTY']],
+  "강아지 방석 화이트": [['', 'https://link.coupang.com/a/jmd4vt65S0']],
+  "강아지 방석 네이비": [['', 'https://link.coupang.com/a/jmd9e0VkpU']],
   "강아지 하네스 초록": [['', 'https://link.coupang.com/a/i8TCqnLQHY']],
   "강아지 목줄 초록": [['', 'https://link.coupang.com/a/i8TDiHXtVm']],
   "강아지 이름표 초록": [['', 'https://link.coupang.com/a/i8TE4JNaXQ']],
