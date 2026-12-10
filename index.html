@@ -1308,6 +1308,8 @@ const AF_ALL = {
   "강아지 옷 네이비": [['', 'https://link.coupang.com/a/i8UpIHFmMe']],
 };
 const AF_LINKS = AF_ON ? AF_ALL : {};
+// 쿠팡 링크는 사이트 주소(Referer)를 보내지 않고 열어요 (직접 열면 되고 사이트에서 누르면 막히는 경우 대비)
+['pointerdown','click','auxclick','contextmenu','touchstart'].forEach(ev => document.addEventListener(ev, e => { const a = e.target && e.target.closest && e.target.closest('a[href*="link.coupang.com"]'); if (a) a.referrerPolicy = 'no-referrer'; }, true));
 const afNote = () => Object.keys(AF_LINKS).length ? '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : '발도장이 직접 골라 본 추천이에요. 이 링크로 받는 대가는 없어요.';
 const AD_URL = 'https://smartstore.naver.com/siume/products/13628467515';
 function renderExtra(nm, pet, kind, el) {
