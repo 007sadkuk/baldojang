@@ -861,7 +861,7 @@ function renderMore(name, a, pet, mode, kind) {
 <p style="margin-top:14px">${good.length ? `<b>기운이 좋은 달</b> ${good.join(', ')} · ` : ''}${care.length ? `<b>천천히 가면 좋은 달</b> ${care.join(', ')}` : '크게 눌리는 달은 없어요.'}</p>
 <p class="note" style="color:var(--sub)">${NY}년 ${SAJU.han(np)}의 ${EL[ne].ko}(${EL[ne].han}) 기운과 ${esc(name)}의 일간 ${SAJU.STEMS[pet.dayStem]}${EL[pe].ko}(${EL[pe].han})을 비교했어요. 새해는 입춘(2월 4일 무렵)부터 시작되고, 달별 흐름은 입춘부터 이어지는 절기 기준의 월 기둥으로 계산했어요. 재미로 봐 주세요.</p>
 <div class="cchips"><span>${NY}년 행운 컬러 소품</span>${(kind === 'cat' ? CAT_COLOR_ITEMS : ['하네스','목줄','이름표','반다나','옷']).map(i => mkChip(kind === 'cat' ? '고양이' : '강아지', PAL[ne].word, i)).join('')}</div>
-<p class="note" style="color:var(--sub)">* 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`;
+<p class="note" style="color:var(--sub)">* ${afNote()}</p>`;
       document.querySelectorAll('#nybody a.clink').forEach(a => a.addEventListener('click', () => logEvent({ t: 'view', page: '신년 소품 클릭 · ' + a.dataset.item, ref: '사이트 안 이동', device: DEVICE })));
     }
   }
@@ -1264,7 +1264,7 @@ const starStr = s => '★'.repeat(s) + '☆'.repeat(5 - s);
 // ---- 상품 링크 설정: 쿠팡 파트너스 '간편 링크'로 만든 주소를 "검색어": "주소" 형태로 채우면 제휴 링크로 바뀌어요
 // 형식: '강아지 아이템이름': [ ['상품명(없으면 빈칸)', '링크'], ... ]  — 아이템당 최대 3개 권장
 const CAT_COLOR_ITEMS = ['목걸이','이름표','반다나','방석','담요'];
-const AF_ON = true; // false로 바꾸면 쿠팡 파트너스 링크·대가성 문구가 꺼져요
+const AF_ON = false; // false로 바꾸면 쿠팡 파트너스 링크·대가성 문구가 꺼져요
 const AF_ALL = {
   "강아지 노즈워크 장난감": [['', 'https://link.coupang.com/a/i8PMDAcYIm'], ['', 'https://link.coupang.com/a/i8PUhDFztk'], ['', 'https://link.coupang.com/a/i8PXv2PCMK']],
   "강아지 공 장난감": [['', 'https://link.coupang.com/a/i8TuSkmKQe'], ['', 'https://link.coupang.com/a/i8TvD6VBbo'], ['', 'https://link.coupang.com/a/i8TwvJLOmq']],
