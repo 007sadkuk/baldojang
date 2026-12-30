@@ -52,6 +52,9 @@ nav .links .btn{min-height:44px;padding:0 20px;font-size:15px;border:1px solid r
 .el .han{font-size:112px;line-height:1}.el small{font-weight:600;font-size:14px;opacity:.8}.el div{display:grid;gap:6px;font-weight:700;font-size:17px;letter-spacing:-.02em}
 @media(max-width:600px){.el{min-height:220px}.el .han{font-size:72px}}
 /* preview */
+.nyban{background:var(--red);color:#fff;padding:clamp(56px,8vw,104px) 0}.nyban .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(32px,6vw,80px)}
+.nytxt{flex:1 1 380px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}.nytxt small{font-size:16px;letter-spacing:.02em;opacity:.92}.nytxt h2{font-size:clamp(40px,6vw,72px)}.nytxt p{font-size:19px;line-height:1.65;opacity:.92;max-width:520px}
+.nyban svg{flex:0 1 380px;width:min(380px,80vw);height:auto}
 .preview{display:flex;flex-wrap:wrap;background:var(--red);color:#fff}
 .preview img{flex:1 1 380px;max-width:640px;width:100%;min-height:520px;object-fit:cover}
 .preview .txt{flex:999 1 420px;padding:clamp(40px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:22px}
@@ -248,11 +251,25 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 <div class="copy">
 <h1>생일 몰라도<br>괜찮아요.</h1>
 <p>우리 가족이 된 날이 이 아이의 사주가 됩니다.<br>입양일 하나로 성향부터 나와의 궁합까지.</p>
-<div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap;align-self:flex-start"><a class="btn btn-w" href="#saju">우리 아이 사주 보기 →</a><a class="btn btn-w" href="#mbti">멍냥성격 테스트 →</a><span class="btn btn-w" aria-disabled="true" style="opacity:.6;cursor:default">2027 신년운세 · 오픈 예정</span></div>
+<div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap;align-self:flex-start"><a class="btn btn-w" href="#saju">우리 아이 사주 보기 →</a><a class="btn btn-w" href="#mbti">멍냥성격 테스트 →</a><a class="btn btn-w" href="#newyear">2027 신년운세 →</a></div>
 </div>
 </div>
 </section>
 
+
+<section class="nyban" id="nyban" aria-label="2027 신년운세"><div class="wrap">
+<div class="nytxt"><small class="han">2027 丁未년 · 붉은 양의 해</small><h2>새해,<br>우리 아이의 운은<br>어떨까요?</h2><p>가족이 된 날 하나로 2027년 달별 흐름과 행운 컬러까지. 기운이 좋은 달과 천천히 가면 좋은 달도 알려드려요.</p><a class="btn btn-w" href="#newyear">2027 신년운세 보기 →</a><span style="font-size:14px;opacity:.85">재미로 보는 운세예요.</span></div>
+<svg viewBox="0 0 400 400" role="img" aria-label="웃는 양 얼굴과 丁未 도장">
+<circle cx="200" cy="200" r="176" fill="#FFF4E6"/>
+<g fill="#fff" stroke="#141414" stroke-width="3"><circle cx="128" cy="176" r="40"/><circle cx="168" cy="140" r="44"/><circle cx="232" cy="140" r="44"/><circle cx="272" cy="176" r="40"/><circle cx="200" cy="168" r="50"/></g>
+<g fill="#3A2A26" stroke="#141414" stroke-width="3"><ellipse cx="138" cy="232" rx="26" ry="13" transform="rotate(-22 138 232)"/><ellipse cx="262" cy="232" rx="26" ry="13" transform="rotate(22 262 232)"/><ellipse cx="200" cy="236" rx="52" ry="62"/></g>
+<circle cx="180" cy="228" r="7" fill="#fff"/><circle cx="220" cy="228" r="7" fill="#fff"/><circle cx="181" cy="229" r="3.5" fill="#141414"/><circle cx="221" cy="229" r="3.5" fill="#141414"/>
+<ellipse cx="200" cy="254" rx="7" ry="5" fill="#F2A7A0"/><path d="M188 268q12 10 24 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="164" cy="254" r="7" fill="#C42A1E" opacity=".45"/><circle cx="236" cy="254" r="7" fill="#C42A1E" opacity=".45"/>
+<g fill="#C42A1E"><path d="M318 96l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M84 118l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z"/></g>
+<rect x="276" y="288" width="72" height="72" rx="9" fill="#C42A1E" stroke="#fff" stroke-width="4" transform="rotate(-6 312 324)"/><text class="han" x="312" y="340" text-anchor="middle" font-size="36" fill="#fff" transform="rotate(-6 312 324)">丁未</text>
+</svg>
+</div></section>
 
 <section class="how"><div class="wrap">
 <h2>가족이 된 날이<br>이 아이의<br>사주가 됩니다.</h2>
