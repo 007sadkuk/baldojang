@@ -28,15 +28,26 @@ p{margin:0}a{color:inherit}ul{margin:0;padding:0;list-style:none}
 .eyebrow{font-size:15px;font-weight:600;letter-spacing:-.01em;opacity:.8}
 .logo{display:inline-flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-.02em}.seal{width:34px;height:34px;flex:none}
 /* hero */
-.hero{position:relative;min-height:min(860px,92vh);background:#1E3F33;color:#fff;display:flex;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center}
-.hero .wrap{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:26px;padding-bottom:72px;gap:48px;width:100%}
+.hero{position:relative;min-height:min(860px,92vh);background:#1E3F33;color:#fff;overflow:hidden}
+.hnav{position:absolute;top:0;left:0;right:0;z-index:5}.hnav .wrap{padding-top:26px}.hnav .seal rect{stroke:#fff;stroke-width:1.6}
+.hs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.hs::-webkit-scrollbar{display:none}
+.hslide{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:min(860px,92vh);display:flex;background:#1E3F33}
+.hslide.s2{background:#010101}.hslide.s2>img{left:auto;right:0;width:min(64%,980px);object-fit:cover;object-position:center 28%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.hslide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center}
+.hslide .wrap{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:96px;width:100%}
+.hslide.s2 .wrap{flex-direction:column;align-items:flex-start;justify-content:center;padding-bottom:96px}.hslide.s2 .copy{max-width:min(560px,52%)}.hslide.s2 .copy small{color:#ff6a5c}
+.hslide.s2 .copy{flex:1 1 auto}.hslide.s2 .copy small{font-size:16px;letter-spacing:.02em;opacity:.92}
+
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 nav .links{display:flex;gap:28px;align-items:center;font-weight:500;font-size:15px}nav .links a{text-decoration:none}
 nav .links .btn{min-height:44px;padding:0 20px;font-size:15px;border:1px solid rgba(255,255,255,.8);color:#fff}
 .hero h1{font-size:clamp(52px,8.4vw,116px);line-height:1.02;letter-spacing:-.055em}
+.hslide.s2 h1{font-size:clamp(44px,6.4vw,84px)}
 .hero .copy{max-width:600px;display:flex;flex-direction:column;gap:26px}.hero .copy p{font-size:19px;line-height:1.65;opacity:.92}
-@media(max-width:600px){.hero{min-height:720px}.hero img{object-position:80% center;opacity:.5}nav .links a:not(.btn){display:none}}
+.hdots{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:10px;z-index:5}
+.hdots button{width:11px;height:11px;padding:0;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer}.hdots button[aria-current=true]{background:#fff}
+.harr{position:absolute;top:50%;z-index:5;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(0,0,0,.18);color:#fff;font:400 28px/1 'Pretendard',sans-serif;cursor:pointer;transform:translateY(-50%);padding:0 0 4px}.harr.prev{left:max(2vw,12px)}.harr.next{right:max(2vw,12px)}
+@media(max-width:600px){.hero,.hslide{min-height:780px}.hslide>img{object-position:80% center;opacity:.5}nav .links a:not(.btn){display:none}.hslide.s2 .wrap{justify-content:flex-end}.hslide.s2 .copy{flex:0 0 auto}.hslide.s2>img{width:100%;height:50%;bottom:auto;opacity:1;object-position:center 10%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}.hslide.s2 .copy{max-width:100%}.harr{display:none}}
 /* steps */
 .how{padding:clamp(80px,10vw,140px) 0}.how .wrap{display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,96px)}
 .how h2{flex:1 1 360px;font-size:clamp(36px,4.6vw,54px)}
@@ -52,9 +63,6 @@ nav .links .btn{min-height:44px;padding:0 20px;font-size:15px;border:1px solid r
 .el .han{font-size:112px;line-height:1}.el small{font-weight:600;font-size:14px;opacity:.8}.el div{display:grid;gap:6px;font-weight:700;font-size:17px;letter-spacing:-.02em}
 @media(max-width:600px){.el{min-height:220px}.el .han{font-size:72px}}
 /* preview */
-.nyban{background:var(--red);color:#fff;padding:clamp(56px,8vw,104px) 0}.nyban .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(32px,6vw,80px)}
-.nytxt{flex:1 1 380px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}.nytxt small{font-size:16px;letter-spacing:.02em;opacity:.92}.nytxt h2{font-size:clamp(40px,6vw,72px)}.nytxt p{font-size:19px;line-height:1.65;opacity:.92;max-width:520px}
-.nyban svg{flex:0 1 380px;width:min(380px,80vw);height:auto}
 .preview{display:flex;flex-wrap:wrap;background:var(--red);color:#fff}
 .preview img{flex:1 1 380px;max-width:640px;width:100%;min-height:520px;object-fit:cover}
 .preview .txt{flex:999 1 420px;padding:clamp(40px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:22px}
@@ -244,32 +252,28 @@ footer{background:#141414;color:#fff;padding:40px 0}footer .wrap{display:flex;fl
 </head>
 <body>
 <header class="topbar" id="topbar" hidden><div class="wrap"><a class="logo" href="#"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></a><nav class="links" aria-label="메뉴"><a href="#waiting" data-nav="waiting">가족을 기다리는 아이들</a><a href="#lost" data-nav="lost">집을 찾는 아이들</a><a href="#events" data-nav="events">반려 행사</a><a href="#mbti" data-nav="mbti">멍냥성격</a><a href="#newyear" data-nav="newyear">2027 신년운세</a><a href="#types">열 가지 성향</a><a href="#saju">사주 보기</a></nav></div></header>
-<section class="hero">
-<img src="dog.jpg" alt="녹색 배경지 앞에 앉아 있는 강아지">
-<div class="wrap">
-<nav><a href="#" style="text-decoration:none;color:inherit"><span class="logo"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></span></a><div class="links"><a href="#types">열 가지 성향</a><a href="#waiting">가족을 기다리는 아이들</a><a href="#lost">집을 찾는 아이들</a><a href="#events">반려 행사</a><a href="#mbti" data-nav="mbti">멍냥성격</a><a href="#newyear" data-nav="newyear">2027 신년운세</a><a href="#saju">궁합 보기</a></div></nav>
-<div class="copy">
+<section class="hero" id="hero" role="region" aria-roledescription="carousel" aria-label="발도장 소개">
+<div class="hnav"><div class="wrap"><nav><a href="#" style="text-decoration:none;color:inherit"><span class="logo"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#C42A1E"/><g fill="#fff"><ellipse cx="20" cy="26" rx="8.5" ry="7"/><ellipse cx="10.5" cy="17" rx="3.4" ry="4.2" transform="rotate(-20 10.5 17)"/><ellipse cx="16.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="23.5" cy="11" rx="3.4" ry="4.4"/><ellipse cx="29.5" cy="17" rx="3.4" ry="4.2" transform="rotate(20 29.5 17)"/></g></svg><span class="lt"><span class="han">발도장</span></span></span></a><div class="links"><a href="#types">열 가지 성향</a><a href="#waiting">가족을 기다리는 아이들</a><a href="#lost">집을 찾는 아이들</a><a href="#events">반려 행사</a><a href="#mbti" data-nav="mbti">멍냥성격</a><a href="#newyear" data-nav="newyear">2027 신년운세</a><a href="#saju">궁합 보기</a></div></nav></div></div>
+<div class="hs" id="hs">
+<article class="hslide s1" aria-label="1 / 2"><img src="dog.jpg" alt="녹색 배경지 앞에 앉아 있는 강아지">
+<div class="wrap"><div class="copy">
 <h1>생일 몰라도<br>괜찮아요.</h1>
 <p>우리 가족이 된 날이 이 아이의 사주가 됩니다.<br>입양일 하나로 성향부터 나와의 궁합까지.</p>
 <div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap;align-self:flex-start"><a class="btn btn-w" href="#saju">우리 아이 사주 보기 →</a><a class="btn btn-w" href="#mbti">멍냥성격 테스트 →</a><a class="btn btn-w" href="#newyear">2027 신년운세 →</a></div>
+</div></div></article>
+<article class="hslide s2" aria-label="2 / 2">
+<img src="dog_ny.jpg" width="1200" height="1500" alt="정면을 바라보는 하얀 강아지"><div class="wrap">
+<div class="copy">
+<small class="han">2027 丁未년 · 새해 신년운세</small>
+<h1>새해,<br>우리 아이의 운은<br>어떨까요?</h1>
+<p>가족이 된 날 하나로 2027년 달별 흐름과 행운 컬러까지.<br>기운이 좋은 달과 천천히 가면 좋은 달도 알려드려요.</p>
+<div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="btn btn-w" href="#newyear">2027 신년운세 보기 →</a><span style="font-size:14px;opacity:.85">재미로 보는 운세예요.</span></div>
+</div></div></article>
 </div>
-</div>
+<div class="hdots" id="hdots"><button type="button" aria-label="첫 번째 소개 보기" aria-current="true"></button><button type="button" aria-label="2027 신년운세 소개 보기"></button></div>
+<button type="button" class="harr prev" id="hprev" aria-label="이전 소개">‹</button><button type="button" class="harr next" id="hnext" aria-label="다음 소개">›</button>
 </section>
 
-
-<section class="nyban" id="nyban" aria-label="2027 신년운세"><div class="wrap">
-<div class="nytxt"><small class="han">2027 丁未년 · 붉은 양의 해</small><h2>새해,<br>우리 아이의 운은<br>어떨까요?</h2><p>가족이 된 날 하나로 2027년 달별 흐름과 행운 컬러까지. 기운이 좋은 달과 천천히 가면 좋은 달도 알려드려요.</p><a class="btn btn-w" href="#newyear">2027 신년운세 보기 →</a><span style="font-size:14px;opacity:.85">재미로 보는 운세예요.</span></div>
-<svg viewBox="0 0 400 400" role="img" aria-label="웃는 양 얼굴과 丁未 도장">
-<circle cx="200" cy="200" r="176" fill="#FFF4E6"/>
-<g fill="#fff" stroke="#141414" stroke-width="3"><circle cx="128" cy="176" r="40"/><circle cx="168" cy="140" r="44"/><circle cx="232" cy="140" r="44"/><circle cx="272" cy="176" r="40"/><circle cx="200" cy="168" r="50"/></g>
-<g fill="#3A2A26" stroke="#141414" stroke-width="3"><ellipse cx="138" cy="232" rx="26" ry="13" transform="rotate(-22 138 232)"/><ellipse cx="262" cy="232" rx="26" ry="13" transform="rotate(22 262 232)"/><ellipse cx="200" cy="236" rx="52" ry="62"/></g>
-<circle cx="180" cy="228" r="7" fill="#fff"/><circle cx="220" cy="228" r="7" fill="#fff"/><circle cx="181" cy="229" r="3.5" fill="#141414"/><circle cx="221" cy="229" r="3.5" fill="#141414"/>
-<ellipse cx="200" cy="254" rx="7" ry="5" fill="#F2A7A0"/><path d="M188 268q12 10 24 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
-<circle cx="164" cy="254" r="7" fill="#C42A1E" opacity=".45"/><circle cx="236" cy="254" r="7" fill="#C42A1E" opacity=".45"/>
-<g fill="#C42A1E"><path d="M318 96l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M84 118l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z"/></g>
-<rect x="276" y="288" width="72" height="72" rx="9" fill="#C42A1E" stroke="#fff" stroke-width="4" transform="rotate(-6 312 324)"/><text class="han" x="312" y="340" text-anchor="middle" font-size="36" fill="#fff" transform="rotate(-6 312 324)">丁未</text>
-</svg>
-</div></section>
 
 <section class="how"><div class="wrap">
 <h2>가족이 된 날이<br>이 아이의<br>사주가 됩니다.</h2>
@@ -1184,6 +1188,20 @@ function route() {
   else if (h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
   else window.scrollTo(0, 0);
 }
+// 히어로 캐러셀: 옆으로 넘기기, 점·화살표, 처음 한 번만 자동으로 신년 슬라이드 보여주기
+(function () {
+  const hs = $('#hs'); if (!hs) return;
+  const dots = [...document.querySelectorAll('#hdots button')], n = dots.length, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cur = () => Math.round(hs.scrollLeft / (hs.clientWidth || 1));
+  const go = i => hs.scrollTo({ left: ((i % n) + n) % n * hs.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+  let stopped = false; const stop = () => { stopped = true; };
+  hs.addEventListener('scroll', () => { const i = cur(); dots.forEach((d, j) => d.setAttribute('aria-current', j === i ? 'true' : 'false')); }, { passive: true });
+  dots.forEach((d, j) => d.addEventListener('click', () => { stop(); go(j); }));
+  $('#hprev').addEventListener('click', () => { stop(); go(cur() - 1); });
+  $('#hnext').addEventListener('click', () => { stop(); go(cur() + 1); });
+  ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(ev => $('#hero').addEventListener(ev, stop, { passive: true }));
+  if (!reduced) setTimeout(() => { if (!stopped && cur() === 0 && !location.hash && scrollY < 200) go(1); }, 6000);
+})();
 function topCheck() { const sub = document.body.classList.contains('sub'), hero = document.querySelector('.hero');
   $('#topbar').hidden = !(sub || (hero && hero.getBoundingClientRect().bottom < 64)); }
 window.addEventListener('scroll', topCheck, { passive: true });
